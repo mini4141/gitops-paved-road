@@ -12,7 +12,7 @@
 
 ## Coverage matrix (SPECS §2)
 - [x] Terraform (validated, applied in phase 2)  - [x] Kubernetes/Helm  - [x] ArgoCD  - [x] Ansible  - [x] CI/CD
-- [x] Trivy/gitleaks/Syft  - [x] Prometheus/Grafana/Loki  - [ ] Secrets Manager/IRSA (cloud)
+- [x] Trivy/gitleaks/Syft  - [x] Prometheus/Grafana/Loki  - [x] Secrets Manager/IRSA (cloud)
 - [x] Linux admin  - [x] Portal
 
 ## Phase 1 local
@@ -20,10 +20,16 @@
 - CI green on main (run after commit with helm unittest fix)
 
 ## Phase 2 cloud
-- [ ] cloud screenshots  - [ ] logs, resources.txt
+- [x] cloud screenshots 01-04  - [x] logs, resources.txt, smoke test, IRSA, Ansible on the VM
+- Window 2026-12-08 06:15:53Z to 07:06:51Z (51 min), cost estimate under USD 0.50
 
 ## Phase 3 destroy
-- [ ] destroy.sh, verify-destroyed.sh exit 0
+- [x] destroy.sh (31 resources), verify-destroyed.sh exit 0 (output in proof/phase3-destroy/)
 
 ## Phase 4 write-up
-- [ ] docs/PORTFOLIO.md, README.md, proof/README.md
+- [x] docs/PORTFOLIO.md, README.md, proof/README.md, docs/AI_USAGE.md
+
+## Disk check
+- Cleanup done: kind cluster, registry, every image/volume/build cache this project made, node_modules, dist, .terraform, state, .local, npm and kube cache growth.
+- Docker objects equal baseline (3 images, 3 containers, 10 volumes).
+- Free space after cleanup 40.54 GB vs baseline 49.55 GB: docker_data.vhdx grew from 7.86 to 18.97 GB and needs compaction (see OPS-LOG).
