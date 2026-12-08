@@ -2,7 +2,7 @@
 
 ## 1. Summary
 
-Platform engineers publish a template, and application teams use it. A commit builds an image, scans it, pushes it to Artifact Registry and ArgoCD syncs the Helm release to GKE. Prometheus, Grafana and Loki show it. An Ansible playbook hardens a VM, and a portal lists services.
+Platform engineers publish a template, and application teams use it. A commit builds an image, scans it, pushes it to ECR and ArgoCD syncs the Helm release to EKS. Prometheus, Grafana and Loki show it. An Ansible playbook hardens a VM, and a portal lists services.
 
 **Demo story:**
 1. Create the cluster with Terraform and bootstrap ArgoCD.
@@ -24,25 +24,25 @@ Each row is a requirement found in the mapped jobs, in generic words (no company
 | CI/CD pipelines | `.github/workflows` | `screenshots/01-pipeline.png` |
 | DevSecOps scanning (SAST, image, secrets, IaC) | Trivy, gitleaks, Syft | `logs/trivy-block.txt` |
 | Prometheus, Grafana, Loki | `observability/` | `screenshots/03-grafana.png` |
-| Secrets management | Secret Manager, Workload Identity | `logs/secrets.txt` |
+| Secrets management | Secrets Manager, IRSA | `logs/secrets.txt` |
 | Linux administration | `ansible/roles/hardening` | `logs/ansible-apply.txt` |
 | Platform portal / developer experience | `portal/` | `screenshots/04-portal.png` |
 
-Mapped jobs (internal, kept out of the repo): 38, 39, 41, 43, 44, 37. Headline items: Terraform + Kubernetes + Helm + ArgoCD, Ansible, DevSecOps scans, Prometheus/Grafana, GCP.
+Mapped jobs (internal, kept out of the repo): 38, 39, 41, 43, 44, 37. Headline items: Terraform + Kubernetes + Helm + ArgoCD, Ansible, DevSecOps scans, Prometheus/Grafana, AWS.
 
 ## 3. Architecture
 
 ```mermaid
 flowchart LR
   D[Developer commit] --> GH[GitHub Actions]
-  GH -->|scan, build| AR[Artifact Registry]
+  GH -->|scan, build| AR[ECR]
   GH -->|bump tag| GR[GitOps repo path]
   AR --> AC[ArgoCD]
   GR --> AC
-  AC --> GKE[GKE]
-  GKE --> PR[Prometheus, Loki]
+  AC --> EKS[EKS]
+  EKS --> PR[Prometheus, Loki]
   PR --> GF[Grafana]
-  T[Terraform] --> GKE
+  T[Terraform] --> EKS
   AN[Ansible] --> VM[Hardened VM]
 ```
 
@@ -66,7 +66,7 @@ scripts/  docs/  tests/  proof/
 - **Accept:** A commit produces a new tag in the registry.
 
 ### F2: GitOps deployment
-- ArgoCD app-of-apps syncs the chart to GKE.
+- ArgoCD app-of-apps syncs the chart to EKS.
 - **Accept:** ArgoCD shows `Synced` and `Healthy`.
 
 ### F3: Security gates
@@ -111,15 +111,15 @@ kind runs ArgoCD, Prometheus, Grafana, Loki and the sample service. Ansible runs
 - [ ] `logs/`: output of the headline check and each requirement log named in §2
 - [ ] `screenshots/01-...png` onward: one per screenshot named in §2, named NN-what-it-shows
 
-## 10. Phase 2: Cloud (GCP)
+## 10. Phase 2: Cloud (AWS)
 
-| Local | GCP |
+| Local | AWS |
 |---|---|
-| kind | GKE Autopilot |
-| local registry | Artifact Registry |
-| local container | Compute Engine VM |
-| local secrets file | Secret Manager |
-| local volumes | Persistent Disk and Cloud Storage |
+| kind | EKS |
+| local registry | ECR |
+| local container | EC2 instance |
+| local secrets file | Secrets Manager |
+| local volumes | EBS and S3 |
 
 `scripts/deploy.sh`:
 1. `terraform apply` in `infra/`
@@ -132,7 +132,7 @@ kind runs ArgoCD, Prometheus, Grafana, Loki and the sample service. Ansible runs
 
 ## 11. Phase 3: Destroy
 
-Run `scripts/destroy.sh` (delete ArgoCD apps and LoadBalancer services, empty buckets and registries, then `terraform destroy`). `verify-destroyed.sh` checks for no GKE clusters, forwarding rules, disks, VMs, buckets and Artifact Registry repos.
+Run `scripts/destroy.sh` (delete ArgoCD apps and LoadBalancer services, empty S3 buckets and ECR, then `terraform destroy`). `verify-destroyed.sh` checks for no EKS clusters, load balancers, EBS volumes, EC2 instances, S3 buckets and ECR repos.
 
 ## 12. Out of scope
 

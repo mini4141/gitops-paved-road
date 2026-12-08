@@ -6,11 +6,11 @@ These are the engineering rules for Claude Code on this repository. You work **f
 
 | | |
 |---|---|
-| Project | GitOps Paved Road: a self-service GitOps platform on GKE with Terraform, Helm, ArgoCD, Ansible and a DevSecOps pipeline |
+| Project | GitOps Paved Road: a self-service GitOps platform on EKS with Terraform, Helm, ArgoCD, Ansible and a DevSecOps pipeline |
 | Repo | public GitHub repo `gitops-paved-road`. `origin` is already configured and the default branch is `main` |
-| Target role | DevOps, DevSecOps and platform engineer (Terraform, Kubernetes, Helm, ArgoCD, Ansible, Prometheus, Grafana, CI/CD, GCP) |
+| Target role | DevOps, DevSecOps and platform engineer (Terraform, Kubernetes, Helm, ArgoCD, Ansible, Prometheus, Grafana, CI/CD, AWS) |
 | Pitch | Developers want to ship a service without learning the whole platform. A small Go template service, a Helm chart and an ArgoCD app-of-apps give a paved road: push to Git, the pipeline scans and builds, ArgoCD deploys, dashboards appear. Terraform creates the cluster and Ansible hardens a VM. The one provable behaviour is a code change that goes from commit to a running, scanned, monitored deployment with no manual step. |
-| Cloud | GCP |
+| Cloud | AWS |
 | Priority | **Breadth of the tech stack beats depth of business logic.** Every technology in §2 must appear in running code and be visible in the proof. Full validation, edge cases and complete domain rules are out of scope. |
 
 ## 2. Mandatory tech stack
@@ -18,12 +18,12 @@ These are the engineering rules for Claude Code on this repository. You work **f
 | Area | Technology |
 |---|---|
 | Language | Go (sample service), TypeScript (small portal), Bash |
-| IaC | Terraform (GKE, VPC, IAM, Artifact Registry), Ansible (VM hardening playbook) |
-| Kubernetes | GKE Autopilot, Helm, Kustomize, ArgoCD (app-of-apps) |
-| CI/CD | GitHub Actions, optional Cloud Build trigger |
+| IaC | Terraform (EKS, VPC, IAM, ECR), Ansible (VM hardening playbook) |
+| Kubernetes | EKS, Helm, Kustomize, ArgoCD (app-of-apps) |
+| CI/CD | GitHub Actions |
 | Security | Trivy image and IaC scans, gitleaks, SBOM with Syft, Kubernetes network policies |
 | Observability | Prometheus, Grafana, Loki |
-| Cloud services | GKE, Artifact Registry, Cloud Storage, Secret Manager, Compute Engine (one VM), IAM and Workload Identity |
+| Cloud services | EKS, ECR, S3, Secrets Manager, EC2 (one t3.micro), IAM and IRSA |
 | Docs | Markdown, Mermaid |
 
 Don't swap an item for an alternative. If a library is unavailable or broken, use the closest equivalent and log the swap in `docs/DECISIONS.md`.
@@ -31,16 +31,17 @@ Don't swap an item for an alternative. If a library is unavailable or broken, us
 ## 3. Environment
 
 - The host is a **Windows 11 PC**. Claude Code's shell is Git Bash, and the container runtime is Docker Desktop (WSL2 backend). Write automation as POSIX `bash` scripts under `scripts/` and use forward-slash paths. Add a `.gitattributes` with `* text=auto eol=lf` so scripts keep LF line endings.
-- Prerequisites: Go 1.23, Node 20, Docker Desktop, kind, Terraform, Ansible (run in WSL or a container), gcloud, kubectl, Helm and the ArgoCD CLI. If one is missing, install it with `winget` or the official installer and record the version in `docs/DECISIONS.md`.
-- The `gh` CLI is logged in to the owner's GitHub account. The AWS CLI v2, Azure CLI and Google Cloud CLI are installed.
+- Prerequisites: Go 1.23, Node 20, Docker Desktop, kind, Terraform, Ansible (run in WSL or a container), AWS CLI v2, kubectl, Helm and the ArgoCD CLI. If one is missing, install it with `winget` or the official installer and record the version in `docs/DECISIONS.md`.
+- The `gh` CLI is logged in to the owner's GitHub account. The AWS CLI v2 and Azure CLI are installed.
 - Don't use Bitnami charts or images (their free catalogue has been retired). Use official upstream images and charts.
 
 ## 4. Cloud account rules
 
-- Project: **`mastermind-vie`** (the owner's default; confirm with `gcloud config get-value project`). Pass `--project` explicitly in every script. Start Phase 2 with `gcloud auth list` and `gcloud projects describe`. If that fails, stop and write the reason at the top of `PROGRESS.md`.
-- Region: **`asia-southeast1`**. Enable only the APIs the stack needs, in IaC.
-- Label every resource with `project=gitops-paved-road`, `ephemeral=true`, `managed-by=<tool>` and `owner=alvieirvansyah`.
-- Use GCP only. Where a requirement names another hyperscaler, use the equivalent stated in `SPECS.md`.
+- Profile: **`gitops-paved-road-deployer`**. Always pass it explicitly, either as `--profile gitops-paved-road-deployer` or by exporting `AWS_PROFILE=gitops-paved-road-deployer` inside the scripts. Never use the default profile or any other profile.
+- Region: **`ap-southeast-2`** for everything except global services such as CloudFront and IAM.
+- The profile has `PowerUserAccess` + `IAMFullAccess`. Start Phase 2 with `aws sts get-caller-identity --profile gitops-paved-road-deployer`. If that fails, stop and write the reason at the top of `PROGRESS.md`.
+- Tag every resource with `Project=gitops-paved-road`, `Ephemeral=true`, `ManagedBy=<tool>` and `Owner=alvieirvansyah`.
+- Use AWS only. Where a requirement names another hyperscaler, use the equivalent stated in `SPECS.md`.
 - IaC: Terraform (`infra/`). Don't create resources by hand in the console: every cloud resource comes from code in `infra/`. Keep IaC state local and gitignored.
 - Deployment runs **from this PC via scripts** (`scripts/deploy.sh`, `scripts/destroy.sh`). GitHub Actions only builds and tests, and never holds cloud credentials.
 
@@ -67,6 +68,7 @@ Work strictly in order. A phase is done only when its proof exists (§8) and its
   - `scripts/test-all.sh` runs every test layer.
   - `scripts/capture-proof.sh <phase>` captures the proof for a phase.
 - Keep `README.md` current. It covers what the project is, the architecture diagram, a quickstart, deploy/destroy, a link to `proof/README.md` and `docs/PORTFOLIO.md`, and the CI badge.
+- Leave the machine as you found it: when the work ends, remove this project's containers, volumes, images, kind clusters, build output and the cache growth, as in `guide/OPERATIONS-GUIDE.md` ("Disk stays the same"). Keep source, `proof/` and `docs/`.
 - Don't put any hiring company's name anywhere in the repo. Describe the target role generically.
 - `docs/AI_USAGE.md`: briefly note how AI coding tools were used and how their output was reviewed and tested.
 
@@ -102,13 +104,13 @@ proof/
 
 ## 9. Cost and safety guardrails
 
-- Use the smallest viable sizes: GKE Autopilot with the smallest pods, one e2-micro VM for Ansible, regional but single-zone storage.
+- Use the smallest viable sizes: EKS with one t3.medium node, one t3.micro EC2 instance for Ansible, no NAT gateway.
 - **No NAT gateways or firewall appliances.** Also no HA or multi-zone databases, provisioned IOPS, reserved capacity, domains, or Marketplace subscriptions.
 - Databases: delete protection off, skip the final snapshot, minimal backup retention. Buckets and registries are force-destroyable. Log retention 1 day, created by IaC so it is destroyed with it.
 - Public app endpoints are fine for the showcase. Keep databases private. Don't open SSH or database ports to the internet and don't use SSH at all.
 - Don't send real emails or SMS, and don't call paid third-party APIs. Anything external is mocked unless `SPECS.md` says otherwise.
-- `scripts/destroy.sh` must be idempotent and safe to re-run. It first removes anything that would block the destroy (delete ArgoCD apps and LoadBalancer services, empty buckets and registries).
-- `scripts/verify-destroyed.sh` lists resources with label project=gitops-paved-road and runs the specific checks in `SPECS.md` §11. It exits non-zero if anything billable remains. Tag/label indexes can lag by minutes, so confirm each hit with a direct describe call before failing.
+- `scripts/destroy.sh` must be idempotent and safe to re-run. It first removes anything that would block the destroy (delete ArgoCD apps and LoadBalancer services, empty S3 buckets and ECR).
+- `scripts/verify-destroyed.sh` lists anything still tagged Project=gitops-paved-road through the tagging API and runs the specific checks in `SPECS.md` §11. It exits non-zero if anything billable remains. Tag/label indexes can lag by minutes, so confirm each hit with a direct describe call before failing.
 
 ## 10. Git and CI
 
