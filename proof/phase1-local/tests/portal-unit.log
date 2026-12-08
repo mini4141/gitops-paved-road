@@ -1,5 +1,5 @@
 
-added 3 packages in 11s
+added 3 packages in 4s
 
 > paved-road-portal@1.0.0 test
 > npm run build && node --test dist/apps.test.js
@@ -8,7 +8,7 @@ added 3 packages in 11s
 > paved-road-portal@1.0.0 build
 > tsc -p .
 
-✔ maps an ArgoCD application to a portal row (6.6791ms)
+✔ maps an ArgoCD application to a portal row (3.1392ms)
 ℹ tests 1
 ℹ suites 0
 ℹ pass 1
@@ -16,4 +16,4 @@ added 3 packages in 11s
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 252.0608
+ℹ duration_ms 184.1293

@@ -1,0 +1,39 @@
+
+== [05:48:00] 1/7 unit test
+ok  	github.com/mini4141/gitops-paved-road/apps/sample-service	0.020s
+
+== [05:49:06] 2/7 gitleaks (secrets in git history)
+[90m5:49AM[0m [32mINF[0m [1m13 commits scanned.[0m
+[90m5:49AM[0m [32mINF[0m [1mscanned ~103651 bytes (103.65 KB) in 5.77s[0m
+[90m5:49AM[0m [32mINF[0m [1mno leaks found[0m
+
+== [05:49:14] 3/7 build localhost:5001/sample-service:v20261208054759
+sha256:0b2cfecb8fc7a90ba3d6408532ecb6d4080ce974268950fb665b67af4d68a952
+
+== [05:50:16] 4/7 Trivy image gate (HIGH,CRITICAL, fixable)
+
+Report Summary
+
+┌────────────────┬──────────┬─────────────────┬─────────┐
+│     Target     │   Type   │ Vulnerabilities │ Secrets │
+├────────────────┼──────────┼─────────────────┼─────────┤
+│ sample-service │ gobinary │        0        │    -    │
+└────────────────┴──────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+trivy gate passed
+
+== [05:50:17] 5/7 SBOM with Syft
+sbom components: 12
+
+== [05:50:27] 6/7 push
+localhost:5001/sample-service:v20261208054759
+
+== [05:50:29] 7/7 bump the image tag in gitops/envs/local
+image:
+  repository: localhost:5001/sample-service
+  tag: v20261208054759
+service:
+  type: ClusterIP

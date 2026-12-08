@@ -1,0 +1,13 @@
+NAME                                                           POD-SELECTOR                                                                      AGE
+networkpolicy.networking.k8s.io/allow-http-to-sample-service   app.kubernetes.io/instance=sample-service,app.kubernetes.io/name=sample-service   46m
+networkpolicy.networking.k8s.io/default-deny-ingress           <none>                                                                            46m
+
+NAME                                                  AGE
+servicemonitor.monitoring.coreos.com/sample-service   46m
+
+NAME                     TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/sample-service   ClusterIP   10.96.157.32   <none>        80/TCP    46m
+
+NAME                            AGE
+serviceaccount/default          46m
+serviceaccount/sample-service   46m

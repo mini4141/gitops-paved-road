@@ -9,12 +9,12 @@ sample-service          Synced        Healthy
 deployment "sample-service" successfully rolled out
 {"status":"ok"}
 
-{"message":"hello from the paved road","version":"v20261208051936"}
+{"message":"hello from the paved road","version":"v20261208054759"}
 
 == network policies
 NAME                           POD-SELECTOR                                                                      AGE
-allow-http-to-sample-service   app.kubernetes.io/instance=sample-service,app.kubernetes.io/name=sample-service   23m
-default-deny-ingress           <none>                                                                            23m
+allow-http-to-sample-service   app.kubernetes.io/instance=sample-service,app.kubernetes.io/name=sample-service   49m
+default-deny-ingress           <none>                                                                            49m
 == servicemonitor
 NAME             AGE
-sample-service   23m
+sample-service   49m

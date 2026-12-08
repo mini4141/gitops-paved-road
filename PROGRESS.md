@@ -8,15 +8,16 @@
 - Compose/label name for this project: `gpr`; kind cluster `gpr`
 
 ## Phase 0 scaffold
-- [ ] layout, README, PROGRESS, DECISIONS, .gitignore, .gitattributes, .env.example, CI
+- [x] layout, README, PROGRESS, DECISIONS, .gitignore, .gitattributes, .env.example, CI
 
 ## Coverage matrix (SPECS §2)
-- [ ] Terraform  - [ ] Kubernetes/Helm  - [ ] ArgoCD  - [ ] Ansible  - [ ] CI/CD
-- [ ] Trivy/gitleaks/Syft  - [ ] Prometheus/Grafana/Loki  - [ ] Secrets Manager/IRSA
-- [ ] Linux admin  - [ ] Portal
+- [x] Terraform (validated, applied in phase 2)  - [x] Kubernetes/Helm  - [x] ArgoCD  - [x] Ansible  - [x] CI/CD
+- [x] Trivy/gitleaks/Syft  - [x] Prometheus/Grafana/Loki  - [ ] Secrets Manager/IRSA (cloud)
+- [x] Linux admin  - [x] Portal
 
 ## Phase 1 local
-- [ ] tests/ reports  - [ ] logs  - [ ] screenshots 01-04
+- [x] tests/ reports (9 layers green, junit.xml)  - [x] logs  - [x] screenshots 01-05
+- CI green on main (run after commit with helm unittest fix)
 
 ## Phase 2 cloud
 - [ ] cloud screenshots  - [ ] logs, resources.txt

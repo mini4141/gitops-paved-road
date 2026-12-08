@@ -1,4 +1,4 @@
 === RUN   TestHelloHappyPath
 --- PASS: TestHelloHappyPath (0.01s)
 PASS
-ok  	github.com/mini4141/gitops-paved-road/apps/sample-service	0.027s
+ok  	github.com/mini4141/gitops-paved-road/apps/sample-service	0.016s

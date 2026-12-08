@@ -1,0 +1,20 @@
+NAME                    SYNC STATUS   HEALTH STATUS   REVISION                                   PROJECT
+alloy                   Synced        Healthy                                                    default
+kube-prometheus-stack   Synced        Healthy                                                    default
+loki                    Synced        Healthy                                                    default
+root                    Synced        Healthy         90d236a6dd2701751f68fdfc1b4b70fb6ebcbfa2   default
+sample-service          Synced        Healthy         90d236a6dd2701751f68fdfc1b4b70fb6ebcbfa2   default
+
+apps                 sample-service-56b54699b6-qlbhk                             1/1     Running   0          18m     10.244.0.33   gpr-control-plane   <none>           <none>
+apps                 sample-service-56b54699b6-vcjgx                             1/1     Running   0          18m     10.244.0.32   gpr-control-plane   <none>           <none>
+argocd               argocd-application-controller-0                             1/1     Running   0          63m     10.244.0.9    gpr-control-plane   <none>           <none>
+argocd               argocd-applicationset-controller-84955b6657-ctr7v           1/1     Running   0          63m     10.244.0.5    gpr-control-plane   <none>           <none>
+argocd               argocd-redis-7b9f7b78dd-pb7qd                               1/1     Running   0          63m     10.244.0.6    gpr-control-plane   <none>           <none>
+argocd               argocd-repo-server-867cf7b956-jl8gj                         1/1     Running   0          63m     10.244.0.7    gpr-control-plane   <none>           <none>
+argocd               argocd-server-854cd5596c-6d7gd                              1/1     Running   0          63m     10.244.0.8    gpr-control-plane   <none>           <none>
+monitoring           alloy-5sx9k                                                 2/2     Running   0          48m     10.244.0.11   gpr-control-plane   <none>           <none>
+monitoring           kube-prometheus-stack-grafana-54c8cf6c6b-smtps              3/3     Running   0          6m52s   10.244.0.41   gpr-control-plane   <none>           <none>
+monitoring           kube-prometheus-stack-kube-state-metrics-6bbc997c8b-cxsbv   1/1     Running   0          46m     10.244.0.14   gpr-control-plane   <none>           <none>
+monitoring           kube-prometheus-stack-operator-6bd8895578-2dv4n             1/1     Running   0          46m     10.244.0.13   gpr-control-plane   <none>           <none>
+monitoring           loki-0                                                      2/2     Running   0          36m     10.244.0.22   gpr-control-plane   <none>           <none>
+monitoring           prometheus-kube-prometheus-stack-prometheus-0               2/2     Running   0          46m     10.244.0.18   gpr-control-plane   <none>           <none>
