@@ -16,7 +16,7 @@ layer() { # name, command...
 go_test()  { docker run --rm -v "$(winpath "$ROOT")/apps/sample-service:/src" -v gpr-gocache:/go/pkg/mod -w /src golang:1.27-alpine3.23 sh -c 'go vet ./... && go test -v ./...'; }
 portal()   { (cd portal && npm ci --no-audit --no-fund && npm test); }
 helm_lint(){ helm lint charts/sample-service && helm lint gitops/root && helm template t charts/sample-service -n apps >/dev/null && kubectl kustomize gitops/bootstrap/argocd >/dev/null; }
-helm_unit(){ helm unittest charts/sample-service; }
+helm_unit(){ docker run --rm -v "$(winpath "$ROOT")/charts:/apps" helmunittest/helm-unittest:4.3.2-1.3.0 sample-service; }
 tf_valid() { tf init -input=false -backend=false >/dev/null && tf fmt -check -recursive && tf validate; }
 ansible_lint() { docker run --rm -v "$(winpath "$ROOT")/ansible:/data" -w /data pipelinecomponents/ansible-lint:latest ansible-lint site.yml; }
 trivy_iac(){ trivy config --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore infra charts gitops; }

@@ -33,10 +33,17 @@
     mode: "0644"
   notify: Reload sshd
 
+- name: Make sure the sshd privilege separation directory exists
+  ansible.builtin.file:
+    path: /run/sshd
+    state: directory
+    mode: "0755"
+
 - name: Check the full sshd configuration
   ansible.builtin.command: sshd -t
   changed_when: false
   check_mode: false
+  ignore_errors: "{{ ansible_check_mode }}"
 
 - name: Audit rules for identity and ssh files
   ansible.builtin.template:

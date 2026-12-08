@@ -23,8 +23,7 @@ jobs:
       - name: Helm lint and unit tests
         run: |
           helm lint charts/sample-service gitops/root
-          helm plugin install https://github.com/helm-unittest/helm-unittest --verify=false
-          helm unittest charts/sample-service
+          docker run --rm -v "$PWD/charts:/apps" helmunittest/helm-unittest:4.3.2-1.3.0 sample-service
       - uses: hashicorp/setup-terraform@v3
       - name: Terraform fmt and validate
         working-directory: infra
