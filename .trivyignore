@@ -1,3 +1,11 @@
 # Accepted for a short-lived demo. Reviewed 2026-12-08.
-# Worker nodes and the VM sit in public subnets with a public IP: there is no NAT gateway on purpose (cost guardrail).
+# Worker nodes and the VM sit in public subnets with a public IP: no NAT gateway on purpose (cost guardrail).
 AWS-0164
+# The EKS API endpoint stays public so scripts on this PC can reach it.
+AWS-0040
+AWS-0041
+# No customer managed KMS key (keys cost money and linger after destroy): EKS secrets and S3 use AWS-managed encryption.
+AWS-0039
+AWS-0132
+# The VM needs outbound internet to reach the OS package mirrors. It has no inbound rules.
+AWS-0104
