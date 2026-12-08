@@ -26,7 +26,7 @@ step() { echo; echo "== [$(date -u +%H:%M:%S)] $*"; }
   trivy image --quiet --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$IMG"
   echo "trivy gate passed"
   step "5/7 SBOM with Syft"
-  docker save "$IMG" -o "$ROOT/.local/image.tar"
+  docker save "$IMG" -o "$(winpath "$ROOT")/.local/image.tar"
   docker run --rm -v "$(winpath "$ROOT")/.local:/work" anchore/syft:v1.57.2 "docker-archive:/work/image.tar" -o "cyclonedx-json=/work/sbom.json" -q
   python_count="$(grep -o '"purl"' .local/sbom.json | wc -l)"; echo "sbom components: $python_count"
   cp .local/sbom.json "$OUT/sbom.cdx.json"; rm -f .local/image.tar

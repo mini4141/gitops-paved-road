@@ -14,6 +14,10 @@ loki:
 singleBinary:
   replicas: 1
   persistence: { enabled: false }
+  extraVolumes:
+    - { name: data, emptyDir: {} }
+  extraVolumeMounts:
+    - { name: data, mountPath: /var/loki }
   resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { memory: 512Mi } }
 backend: { replicas: 0 }
 read: { replicas: 0 }
