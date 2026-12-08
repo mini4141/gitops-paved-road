@@ -1,0 +1,25 @@
+# commit to sync (local) started 05:47:57Z
+== before
+localhost:5001/sample-service:v20261208051936
+== pipeline
+== [05:48:00] 1/7 unit test
+== [05:49:06] 2/7 gitleaks (secrets in git history)
+== [05:49:14] 3/7 build localhost:5001/sample-service:v20261208054759
+== [05:50:16] 4/7 Trivy image gate (HIGH,CRITICAL, fixable)
+trivy gate passed
+== [05:50:17] 5/7 SBOM with Syft
+sbom components: 12
+== [05:50:27] 6/7 push
+== [05:50:29] 7/7 bump the image tag in gitops/envs/local
+  repository: localhost:5001/sample-service
+  tag: v20261208054759
+pushed d7f4700; ArgoCD will sync v20261208054759
+== waiting for ArgoCD to roll out v20261208054759
+deployed image: localhost:5001/sample-service:v20261208054759  ready: 2/2 2
+NAME             SYNC STATUS   HEALTH STATUS
+sample-service   Synced        Healthy
+== running version
+POD                               IMAGE                                           READY
+sample-service-56b54699b6-qlbhk   localhost:5001/sample-service:v20261208054759   true
+sample-service-56b54699b6-vcjgx   localhost:5001/sample-service:v20261208054759   true
+# finished 05:50:50Z

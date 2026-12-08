@@ -37,12 +37,13 @@ step() { echo; echo "== [$(date -u +%H:%M:%S)] $*"; }
   docker push -q "$IMG"
   step "7/7 bump the image tag in gitops/envs/$TARGET"
   F="gitops/envs/$TARGET/sample-service.yaml"
+  [ "$(git branch --show-current)" = main ] || { echo "not on main: image pushed, tag not bumped"; exit 0; }
   sed -i -E "s#^(  repository: ).*#\1$REPO#; s#^(  tag: ).*#\1$TAG#" "$F"
   cat "$F"
 } 2>&1 | tee "$OUT/pipeline-$TARGET.log"
 rc=${PIPESTATUS[0]}; [ "$rc" = 0 ] || exit "$rc"
 
-if [ "$NOGIT" != "--no-git" ]; then
+if [ "$NOGIT" != "--no-git" ] && [ "$(git branch --show-current)" = main ]; then
   git add "gitops/envs/$TARGET/sample-service.yaml"
   git commit -qm "chore: deploy sample-service $TAG to $TARGET" || true
   git push -q origin main
