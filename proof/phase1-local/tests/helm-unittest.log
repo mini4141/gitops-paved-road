@@ -1,0 +1,15 @@
+Unable to find image 'helmunittest/helm-unittest:4.3.2-1.3.0' locally
+4.3.2-1.3.0: Pulling from helmunittest/helm-unittest
+Digest: sha256:417b0cd795f7448a0489d4434997b032074a8c89268abc35f37a334621dd224e
+Status: Downloaded newer image for helmunittest/helm-unittest:4.3.2-1.3.0
+
+### Chart [ sample-service ] sample-service
+
+ PASS  sample-service chart	sample-service/tests/chart_test.yaml
+
+Charts:      1 passed, 1 total
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshot:    0 passed, 0 total
+Time:        251.206302ms
+

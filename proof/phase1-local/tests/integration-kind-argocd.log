@@ -1,0 +1,20 @@
+== applications
+NAME                    SYNC STATUS   HEALTH STATUS
+alloy                   Synced        Healthy
+kube-prometheus-stack   Synced        Healthy
+loki                    Synced        Healthy
+root                    Synced        Healthy
+sample-service          Synced        Healthy
+== service through a port-forward
+deployment "sample-service" successfully rolled out
+{"status":"ok"}
+
+{"message":"hello from the paved road","version":"v20261208051936"}
+
+== network policies
+NAME                           POD-SELECTOR                                                                      AGE
+allow-http-to-sample-service   app.kubernetes.io/instance=sample-service,app.kubernetes.io/name=sample-service   23m
+default-deny-ingress           <none>                                                                            23m
+== servicemonitor
+NAME             AGE
+sample-service   23m

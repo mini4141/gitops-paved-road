@@ -19,7 +19,7 @@ helm_lint(){ helm lint charts/sample-service && helm lint gitops/root && helm te
 helm_unit(){ docker run --rm -v "$(winpath "$ROOT")/charts:/apps" helmunittest/helm-unittest:4.3.2-1.3.0 sample-service; }
 tf_valid() { tf init -input=false -backend=false >/dev/null && tf fmt -check -recursive && tf validate; }
 ansible_lint() { docker run --rm -v "$(winpath "$ROOT")/ansible:/data" -w /data pipelinecomponents/ansible-lint:latest ansible-lint site.yml; }
-trivy_iac(){ trivy config --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore infra charts gitops; }
+trivy_iac(){ trivy config --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore --skip-dirs .local --skip-dirs portal/node_modules --skip-dirs proof .; }
 leaks()    { docker run --rm -v "$(winpath "$ROOT"):/repo" zricethezav/gitleaks:v8.30.1 git /repo --no-banner --redact; }
 integration() { bash tests/integration.sh; }
 

@@ -33,7 +33,7 @@ jobs:
       - name: Gitleaks
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1 git /repo --no-banner --redact
       - name: Trivy IaC scan
-        run: docker run --rm -v "$PWD:/w" -w /w aquasec/trivy:0.76.2 config --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore infra charts gitops
+        run: docker run --rm -v "$PWD:/w" -w /w aquasec/trivy:0.76.2 config --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore --skip-dirs portal/node_modules .
       - name: Build image
         run: docker build -t sample-service:ci apps/sample-service
       - name: Trivy image gate
