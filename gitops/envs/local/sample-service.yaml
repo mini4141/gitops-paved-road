@@ -1,5 +1,5 @@
 image:
   repository: localhost:5001/sample-service
-  tag: v20261208055059
+  tag: v20261208054759
 service:
   type: ClusterIP
