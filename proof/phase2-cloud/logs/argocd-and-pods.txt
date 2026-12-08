@@ -1,0 +1,20 @@
+NAME                    SYNC STATUS   HEALTH STATUS   REVISION                                   PROJECT
+alloy                   Synced        Healthy                                                    default
+kube-prometheus-stack   Synced        Healthy                                                    default
+loki                    Synced        Healthy                                                    default
+root                    Synced        Healthy         a062bc3eb04d0d7a5071971873d702c3d18ab144   default
+sample-service          Synced        Healthy         a062bc3eb04d0d7a5071971873d702c3d18ab144   default
+
+apps          sample-service-6b6764b48f-cstnm                            1/1     Running   0          15m   10.30.0.234   ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>
+apps          sample-service-6b6764b48f-vqdnn                            1/1     Running   0          15m   10.30.0.149   ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>
+argocd        argocd-application-controller-0                            1/1     Running   0          22m   10.30.0.45    ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>
+argocd        argocd-applicationset-controller-685b5c5f5b-pnnhr          1/1     Running   0          22m   10.30.0.226   ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>
+argocd        argocd-redis-7cf9975c79-qh9kq                              1/1     Running   0          22m   10.30.0.254   ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>
+argocd        argocd-repo-server-7969849749-586lc                        1/1     Running   0          22m   10.30.0.175   ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>
+argocd        argocd-server-655f4c4654-7j9qr                             1/1     Running   0          22m   10.30.0.32    ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>
+monitoring    alloy-rpxll                                                2/2     Running   0          21m   10.30.0.75    ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>
+monitoring    kube-prometheus-stack-grafana-66c57cdf56-t424x             3/3     Running   0          14m   10.30.0.148   ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>
+monitoring    kube-prometheus-stack-kube-state-metrics-bffd68847-wfjxf   1/1     Running   0          20m   10.30.0.246   ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>
+monitoring    kube-prometheus-stack-operator-dfd5974b9-lc8l2             1/1     Running   0          20m   10.30.0.215   ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>
+monitoring    loki-0                                                     2/2     Running   0          21m   10.30.0.170   ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>
+monitoring    prometheus-kube-prometheus-stack-prometheus-0              2/2     Running   0          20m   10.30.0.146   ip-10-30-0-228.ap-southeast-2.compute.internal   <none>           <none>

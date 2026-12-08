@@ -1,0 +1,25 @@
+# commit to sync (cloud) started 06:34:36Z
+== before
+<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/gpr/sample-service:v20261208062702
+== pipeline
+== [06:34:45] 1/7 unit test
+== [06:35:12] 2/7 gitleaks (secrets in git history)
+== [06:35:21] 3/7 build <ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/gpr/sample-service:v20261208063440
+== [06:35:46] 4/7 Trivy image gate (HIGH,CRITICAL, fixable)
+trivy gate passed
+== [06:35:47] 5/7 SBOM with Syft
+sbom components: 12
+== [06:35:52] 6/7 push
+== [06:36:00] 7/7 bump the image tag in gitops/envs/cloud
+  repository: <ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/gpr/sample-service
+  tag: v20261208063440
+pushed a062bc3; ArgoCD will sync v20261208063440
+== waiting for ArgoCD to roll out v20261208063440
+deployed image: <ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/gpr/sample-service:v20261208063440  ready: 2/2 2
+NAME             SYNC STATUS   HEALTH STATUS
+sample-service   Synced        Healthy
+== running version
+POD                               IMAGE                                                                                  READY
+sample-service-6b6764b48f-cstnm   <ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/gpr/sample-service:v20261208063440   true
+sample-service-6b6764b48f-vqdnn   <ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/gpr/sample-service:v20261208063440   true
+# finished 06:36:21Z

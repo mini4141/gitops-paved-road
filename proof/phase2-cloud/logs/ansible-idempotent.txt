@@ -1,0 +1,43 @@
+# ansible-idempotent on the EC2 VM through SSM (status: Success)
+
+PLAY [Harden a Linux VM] *******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [hardening : Install security packages] ***********************************
+ok: [localhost]
+
+TASK [hardening : Create the admin group] **************************************
+ok: [localhost]
+
+TASK [hardening : Create a locked admin user (no password, key login only)] ****
+ok: [localhost]
+
+TASK [hardening : Allow the admin user passwordless sudo through a validated drop-in] ***
+ok: [localhost]
+
+TASK [hardening : Harden sshd with a drop-in] **********************************
+ok: [localhost]
+
+TASK [hardening : Make sure the sshd privilege separation directory exists] ****
+ok: [localhost]
+
+TASK [hardening : Check the full sshd configuration] ***************************
+ok: [localhost]
+
+TASK [hardening : Audit rules for identity and ssh files] **********************
+ok: [localhost]
+
+TASK [hardening : Enable automatic security updates] ***************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=10   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+[WARNING]:  * Failed to parse /opt/ansible/site.yml with ini plugin: Invalid
+host pattern '---' supplied, '---' is normally a sign this is a YAML file.
+[WARNING]: Unable to parse /opt/ansible/site.yml as an inventory source
+[WARNING]: provided hosts list is empty, only localhost is available. Note that
+the implicit localhost does not match 'all'

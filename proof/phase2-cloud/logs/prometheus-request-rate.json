@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"path":"/healthz"},"value":[1796712731.405,"0.37777777777777777"]},{"metric":{"path":"/hello"},"value":[1796712731.405,"0"]}]}}

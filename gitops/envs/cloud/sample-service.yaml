@@ -1,7 +1,7 @@
 image:
-  repository: 302131397100.dkr.ecr.ap-southeast-2.amazonaws.com/gpr/sample-service
-  tag: v20261208063440
+  repository: ECR_REPOSITORY_PLACEHOLDER
+  tag: bootstrap
 service:
   type: LoadBalancer
 serviceAccount:
-  roleArn: "arn:aws:iam::302131397100:role/gpr-sample-service-irsa"
+  roleArn: ""

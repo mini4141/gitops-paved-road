@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { toRows } from "./apps";
+import { toRows, maskAccountIds } from "./apps";
 
 test("maps an ArgoCD application to a portal row", () => {
   const rows = toRows({
@@ -24,4 +24,8 @@ test("maps an ArgoCD application to a portal row", () => {
     revision: "0123456",
     image: "localhost:5001/sample-service:v1",
   });
+});
+
+test("masks AWS account ids in image names", () => {
+  assert.equal(maskAccountIds("123456789012.dkr.ecr.ap-southeast-2.amazonaws.com/x:1"), "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/x:1");
 });

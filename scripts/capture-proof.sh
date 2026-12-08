@@ -38,7 +38,7 @@ curl -fsS "http://127.0.0.1:9090/api/v1/query?query=sum%20by%20(path)%20(rate(ht
 curl -fsS -G "http://127.0.0.1:3100/loki/api/v1/query_range" --data-urlencode 'query={namespace="apps",app="sample-service"}' --data-urlencode 'limit=8' --data-urlencode "start=$(( $(date +%s) - 900 ))000000000" > "$P/logs/loki-query.json"
 curl -fsS http://127.0.0.1:3010/api/apps > "$P/logs/portal-api-apps.json"
 curl -fsS http://127.0.0.1:8080/hello > "$P/logs/service-hello.json"
-cp .local/pipeline/pipeline-*.log "$P/logs/" 2>/dev/null || true
+cp ".local/pipeline/pipeline-$GPR_ENV.log" "$P/logs/" 2>/dev/null || true
 cp .local/pipeline/sbom.cdx.json "$P/logs/sbom.cdx.json" 2>/dev/null || true
 [ -f "$P/tests/helm-lint.log" ] && cp "$P/tests/helm-lint.log" "$P/logs/helm-lint.txt" || true
 
@@ -59,5 +59,5 @@ if [ "$PFX" = "" ] && [ -n "$BLOCKED" ]; then
   sed -i "s#^\]#,{\"file\":\"05-trivy-blocked-pipeline.png\",\"url\":\"$REPO_URL/actions/runs/$BLOCKED\",\"waitFor\":\"build-test-scan\",\"settleMs\":3000}\n]#" "$SPEC"
 fi
 PLAYWRIGHT_CORE="$(winpath "$ROOT")/.local/shots/node_modules/playwright-core" node scripts/shots.mjs "$P/screenshots" "$SPEC"
-./scripts/redact.sh "$P"/logs/*.txt "$P"/logs/*.json 2>/dev/null || true
+./scripts/redact.sh "$P"/logs/*.txt "$P"/logs/*.json "$P"/logs/*.log 2>/dev/null || true
 echo "captured into $P"

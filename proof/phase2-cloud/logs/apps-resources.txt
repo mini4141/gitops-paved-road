@@ -1,0 +1,13 @@
+NAME                                                           POD-SELECTOR                                                                      AGE
+networkpolicy.networking.k8s.io/allow-http-to-sample-service   app.kubernetes.io/instance=sample-service,app.kubernetes.io/name=sample-service   20m
+networkpolicy.networking.k8s.io/default-deny-ingress           <none>                                                                            20m
+
+NAME                                                  AGE
+servicemonitor.monitoring.coreos.com/sample-service   20m
+
+NAME                     TYPE           CLUSTER-IP       EXTERNAL-IP                                                                    PORT(S)        AGE
+service/sample-service   LoadBalancer   172.20.121.165   adf2c22fbb44d405786859d111a16e9b-1813553077.ap-southeast-2.elb.amazonaws.com   80:32023/TCP   20m
+
+NAME                            AGE
+serviceaccount/default          20m
+serviceaccount/sample-service   20m

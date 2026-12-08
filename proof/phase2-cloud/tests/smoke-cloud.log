@@ -1,0 +1,14 @@
+load balancer: http://adf2c22fbb44d405786859d111a16e9b-1813553077.ap-southeast-2.elb.amazonaws.com
+{"status":"ok"}
+
+{"message":"hello from the paved road","version":"v20261208062702"}
+
+http_requests_total{code="OK",path="/healthz"} 36
+http_requests_total{code="OK",path="/hello"} 1
+NAME                    SYNC STATUS   HEALTH STATUS
+alloy                   Synced        Healthy
+kube-prometheus-stack   Synced        Healthy
+loki                    Synced        Healthy
+root                    Synced        Healthy
+sample-service          Synced        Healthy
+all applications Synced and Healthy

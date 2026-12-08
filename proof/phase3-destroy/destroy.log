@@ -1,0 +1,1097 @@
+== remove ArgoCD apps and LoadBalancer services (this deletes the load balancer)
+== terraform destroy
+random_password.demo: Refreshing state... [id=none]
+data.aws_ssm_parameter.ubuntu: Reading...
+data.aws_availability_zones.available: Reading...
+data.aws_iam_policy_document.eks_assume: Reading...
+data.aws_iam_policy_document.ec2_assume: Reading...
+data.aws_caller_identity.current: Reading...
+aws_secretsmanager_secret.demo: Refreshing state... [id=arn:aws:secretsmanager:ap-southeast-2:<ACCOUNT_ID>:secret:gpr/demo-api-key-8uzr7J]
+aws_cloudwatch_log_group.eks: Refreshing state... [id=/aws/eks/gpr-eks/cluster]
+aws_vpc.this: Refreshing state... [id=vpc-0ee143be314519f6f]
+aws_ecr_repository.app: Refreshing state... [id=gpr/sample-service]
+data.aws_iam_policy_document.eks_assume: Read complete after 0s [id=3552664922]
+data.aws_iam_policy_document.ec2_assume: Read complete after 0s [id=2851119427]
+aws_iam_role.node: Refreshing state... [id=gpr-eks-node]
+aws_iam_role.cluster: Refreshing state... [id=gpr-eks-cluster]
+aws_iam_role.vm: Refreshing state... [id=gpr-vm]
+data.aws_caller_identity.current: Read complete after 0s [id=<ACCOUNT_ID>]
+aws_s3_bucket.artifacts: Refreshing state... [id=gpr-artifacts-<ACCOUNT_ID>]
+data.aws_ssm_parameter.ubuntu: Read complete after 1s [id=/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id]
+data.aws_availability_zones.available: Read complete after 1s [id=ap-southeast-2]
+aws_secretsmanager_secret_version.demo: Refreshing state... [id=arn:aws:secretsmanager:ap-southeast-2:<ACCOUNT_ID>:secret:gpr/demo-api-key-8uzr7J|terraform-20261208061653829000000002]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Refreshing state... [id=gpr-eks-node-20261208061654516600000003]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Refreshing state... [id=gpr-eks-node-20261208061654906800000006]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Refreshing state... [id=gpr-eks-node-20261208061655478100000007]
+aws_iam_role_policy_attachment.cluster: Refreshing state... [id=gpr-eks-cluster-20261208061654516600000004]
+aws_iam_role_policy_attachment.vm_ssm: Refreshing state... [id=gpr-vm-20261208061654811300000005]
+aws_iam_instance_profile.vm: Refreshing state... [id=gpr-vm]
+aws_internet_gateway.this: Refreshing state... [id=igw-08cf93a5fbdd41da9]
+aws_security_group.vm: Refreshing state... [id=sg-09d18803e7fc9d78a]
+aws_subnet.public[0]: Refreshing state... [id=subnet-03add798ab693c3f4]
+aws_subnet.public[1]: Refreshing state... [id=subnet-08a82eb8323e740a2]
+aws_route_table.public: Refreshing state... [id=rtb-08fafad992504205d]
+aws_eks_cluster.this: Refreshing state... [id=gpr-eks]
+aws_instance.vm: Refreshing state... [id=i-009278f46ca3d6ec7]
+aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-05e7b6492419c7091]
+aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0737360bcf806d92d]
+aws_iam_openid_connect_provider.eks: Refreshing state... [id=arn:aws:iam::<ACCOUNT_ID>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/84A6CF1FB9E9D324D5BA708171226122]
+aws_eks_node_group.this: Refreshing state... [id=gpr-eks:gpr-nodes]
+aws_s3_bucket_public_access_block.artifacts: Refreshing state... [id=gpr-artifacts-<ACCOUNT_ID>]
+data.aws_iam_policy_document.irsa_assume: Reading...
+data.aws_iam_policy_document.irsa_assume: Read complete after 0s [id=3669275004]
+aws_iam_role.app: Refreshing state... [id=gpr-sample-service-irsa]
+aws_eks_addon.vpc_cni: Refreshing state... [id=gpr-eks:vpc-cni]
+aws_iam_role_policy.app_secret: Refreshing state... [id=gpr-sample-service-irsa:read-demo-secret]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_log_group.eks will be destroyed
+  - resource "aws_cloudwatch_log_group" "eks" {
+      - arn               = "arn:aws:logs:ap-southeast-2:<ACCOUNT_ID>:log-group:/aws/eks/gpr-eks/cluster" -> null
+      - id                = "/aws/eks/gpr-eks/cluster" -> null
+      - log_group_class   = "STANDARD" -> null
+      - name              = "/aws/eks/gpr-eks/cluster" -> null
+      - retention_in_days = 1 -> null
+      - skip_destroy      = false -> null
+      - tags              = {} -> null
+      - tags_all          = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_ecr_repository.app will be destroyed
+  - resource "aws_ecr_repository" "app" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:<ACCOUNT_ID>:repository/gpr/sample-service" -> null
+      - force_delete         = true -> null
+      - id                   = "gpr/sample-service" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "gpr/sample-service" -> null
+      - registry_id          = "<ACCOUNT_ID>" -> null
+      - repository_url       = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/gpr/sample-service" -> null
+      - tags                 = {} -> null
+      - tags_all             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = true -> null
+        }
+    }
+
+  # aws_eks_addon.vpc_cni will be destroyed
+  - resource "aws_eks_addon" "vpc_cni" {
+      - addon_name                  = "vpc-cni" -> null
+      - addon_version               = "v1.22.4-eksbuild.14" -> null
+      - arn                         = "arn:aws:eks:ap-southeast-2:<ACCOUNT_ID>:addon/gpr-eks/vpc-cni/0ed12a2a-748e-984f-8197-0036a833e108" -> null
+      - cluster_name                = "gpr-eks" -> null
+      - configuration_values        = jsonencode(
+            {
+              - enableNetworkPolicy = "true"
+            }
+        ) -> null
+      - created_at                  = "2026-12-08T06:26:20Z" -> null
+      - id                          = "gpr-eks:vpc-cni" -> null
+      - modified_at                 = "2026-12-08T06:26:37Z" -> null
+      - resolve_conflicts_on_create = "OVERWRITE" -> null
+      - resolve_conflicts_on_update = "OVERWRITE" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_eks_cluster.this will be destroyed
+  - resource "aws_eks_cluster" "this" {
+      - arn                           = "arn:aws:eks:ap-southeast-2:<ACCOUNT_ID>:cluster/gpr-eks" -> null
+      - bootstrap_self_managed_addons = true -> null
+      - certificate_authority         = [
+          - {
+              - data = "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURNakNDQWhxZ0F3SUJBZ0lSQVBmTVNnL05Pb1JqdEtWd09tWDV5L293RFFZSktvWklodmNOQVFFTEJRQXcKSnpFUU1BNEdBMVVFQ2hNSFFWZFRJRVZMVXpFVE1CRUdBMVVFQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeQpNRGd3TmpFM05ERmFGdzB6TVRFeU1EY3dOakUzTkRGYU1DY3hFREFPQmdOVkJBb1RCMEZYVXlCRlMxTXhFekFSCkJnTlZCQU1UQ210MVltVnlibVYwWlhNd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUIKQVFEcXdteC80UjMyRHVWZzBFVlprekpXblMvQ0R6cEdRaUsrMVZVdzBmNE5WcUppSzRnbTVXTllkZW43WEo0RgpPaERwRVE0NjFreUQvd0pRdzB5dGlCQzZ3d3pjb3p2NWVDUnhKYzBKNjlXbDJ1N002QjNQN0dVa0RKSGVhM2JUCnhiNnZRaFZQZ09panpvYXhuRDFPQXVBa3JMcTBmWTBOcW41bm01UHBjK3kvS3ZuQjk3dzdJaXk4TWhSNHpvMkkKMUJJdEVjTGptR2hIM040ZW9ybXRaa2lndWdLWEpUT2o0UjViVi9JMi9SL0FPUE1VTFVlN285bUJtMG11OXRseApybzY2cVBuSHg2aWZldUVrUitTZHJleVNGY1ZnYlEzZmRHOHNCVXhqeEtqNjhLZG15OWp1UlhjbzBZcWhrQ1BhCmVtdDV2WDVKaEp4Z1UxY090dU9JRndtaEFnTUJBQUdqV1RCWE1BNEdBMVVkRHdFQi93UUVBd0lDcERBUEJnTlYKSFJNQkFmOEVCVEFEQVFIL01CMEdBMVVkRGdRV0JCUVQwUzB4bVJBcm1zRU1veHZVc1Y4WUxDdElvVEFWQmdOVgpIUkVFRGpBTWdncHJkV0psY201bGRHVnpNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUURJL2M5M2drYXNINlNCCk42V01MYTEzOHZKUWRSdWRjOGhocmFhLzlVVjdPbWNNVllvbmd2SlNzZVAyRUZnaTJsMGt2cXhGbWMwYTdwaFMKYlJiU1ZWUUtpRmFUWEJvRmQ3OERNYmsycGEvV1FFZHF0RmN1ckZEUEZNN1MyVGJLc1FwaGhDTEovQmxwRkhISAp1OWhDOXpqRG42N1RYcjl1d204Q0F1QzYzdHdsNVRtV1Y4M0xnbzN0dSt4a2J4RXVpVktpRnVUT0phMWZ1L0V5CitlWDJsdkM1Mm1Cb0tUYnRMN0twSlh3TU1ZTzZWNWNadmFaZUdHN24raWpESzBLdHhIYWdrM0VreHp5eWhjeWQKVGxYOXcwaUd1UXludUpJcWRYbFhQNWp0OVRNQ2RNMkNKL0wxeHRvSmt6WVcvTHZBb2t1WWgwQ0FzRER3dHBieAo5dWdYN3ZaawotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+            },
+        ] -> null
+      - created_at                    = "2026-12-08T06:17:24Z" -> null
+      - enabled_cluster_log_types     = [
+          - "api",
+        ] -> null
+      - endpoint                      = "https://84A6CF1FB9E9D324D5BA708171226122.gr7.ap-southeast-2.eks.amazonaws.com" -> null
+      - id                            = "gpr-eks" -> null
+      - identity                      = [
+          - {
+              - oidc = [
+                  - {
+                      - issuer = "https://oidc.eks.ap-southeast-2.amazonaws.com/id/84A6CF1FB9E9D324D5BA708171226122"
+                    },
+                ]
+            },
+        ] -> null
+      - name                          = "gpr-eks" -> null
+      - platform_version              = "eks.29" -> null
+      - role_arn                      = "arn:aws:iam::<ACCOUNT_ID>:role/gpr-eks-cluster" -> null
+      - status                        = "ACTIVE" -> null
+      - tags                          = {} -> null
+      - tags_all                      = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+      - version                       = "1.35" -> null
+
+      - access_config {
+          - authentication_mode                         = "API_AND_CONFIG_MAP" -> null
+          - bootstrap_cluster_creator_admin_permissions = true -> null
+        }
+
+      - kubernetes_network_config {
+          - ip_family         = "ipv4" -> null
+          - service_ipv4_cidr = "172.20.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+
+          - elastic_load_balancing {
+              - enabled = false -> null
+            }
+        }
+
+      - upgrade_policy {
+          - support_type = "EXTENDED" -> null
+        }
+
+      - vpc_config {
+          - cluster_security_group_id = "sg-03cd9ad3e9a726495" -> null
+          - endpoint_private_access   = false -> null
+          - endpoint_public_access    = true -> null
+          - public_access_cidrs       = [
+              - "0.0.0.0/0",
+            ] -> null
+          - security_group_ids        = [] -> null
+          - subnet_ids                = [
+              - "subnet-03add798ab693c3f4",
+              - "subnet-08a82eb8323e740a2",
+            ] -> null
+          - vpc_id                    = "vpc-0ee143be314519f6f" -> null
+        }
+    }
+
+  # aws_eks_node_group.this will be destroyed
+  - resource "aws_eks_node_group" "this" {
+      - ami_type               = "AL2023_x86_64_STANDARD" -> null
+      - arn                    = "arn:aws:eks:ap-southeast-2:<ACCOUNT_ID>:nodegroup/gpr-eks/gpr-nodes/7ad12a29-accb-24ff-a429-c08c3c3ab95a" -> null
+      - capacity_type          = "ON_DEMAND" -> null
+      - cluster_name           = "gpr-eks" -> null
+      - disk_size              = 20 -> null
+      - id                     = "gpr-eks:gpr-nodes" -> null
+      - instance_types         = [
+          - "t3.large",
+        ] -> null
+      - labels                 = {} -> null
+      - node_group_name        = "gpr-nodes" -> null
+      - node_role_arn          = "arn:aws:iam::<ACCOUNT_ID>:role/gpr-eks-node" -> null
+      - release_version        = "1.35.9-20261119" -> null
+      - resources              = [
+          - {
+              - autoscaling_groups              = [
+                  - {
+                      - name = "eks-gpr-nodes-7ad12a29-accb-24ff-a429-c08c3c3ab95a"
+                    },
+                ]
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - status                 = "ACTIVE" -> null
+      - subnet_ids             = [
+          - "subnet-03add798ab693c3f4",
+          - "subnet-08a82eb8323e740a2",
+        ] -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+      - version                = "1.35" -> null
+        # (1 unchanged attribute hidden)
+
+      - scaling_config {
+          - desired_size = 1 -> null
+          - max_size     = 1 -> null
+          - min_size     = 1 -> null
+        }
+
+      - update_config {
+          - max_unavailable            = 1 -> null
+          - max_unavailable_percentage = 0 -> null
+        }
+    }
+
+  # aws_iam_instance_profile.vm will be destroyed
+  - resource "aws_iam_instance_profile" "vm" {
+      - arn         = "arn:aws:iam::<ACCOUNT_ID>:instance-profile/gpr-vm" -> null
+      - create_date = "2026-12-08T06:16:55Z" -> null
+      - id          = "gpr-vm" -> null
+      - name        = "gpr-vm" -> null
+      - path        = "/" -> null
+      - role        = "gpr-vm" -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+      - unique_id   = "AIPAUMWDPIHWNKQODSXGZ" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_openid_connect_provider.eks will be destroyed
+  - resource "aws_iam_openid_connect_provider" "eks" {
+      - arn             = "arn:aws:iam::<ACCOUNT_ID>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/84A6CF1FB9E9D324D5BA708171226122" -> null
+      - client_id_list  = [
+          - "sts.amazonaws.com",
+        ] -> null
+      - id              = "arn:aws:iam::<ACCOUNT_ID>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/84A6CF1FB9E9D324D5BA708171226122" -> null
+      - tags            = {} -> null
+      - tags_all        = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+      - thumbprint_list = [
+          - "9e99a48a9960b14926bb7f3b02e22da2b0ab7280",
+        ] -> null
+      - url             = "oidc.eks.ap-southeast-2.amazonaws.com/id/84A6CF1FB9E9D324D5BA708171226122" -> null
+    }
+
+  # aws_iam_role.app will be destroyed
+  - resource "aws_iam_role" "app" {
+      - arn                   = "arn:aws:iam::<ACCOUNT_ID>:role/gpr-sample-service-irsa" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRoleWithWebIdentity"
+                      - Condition = {
+                          - StringEquals = {
+                              - "oidc.eks.ap-southeast-2.amazonaws.com/id/84A6CF1FB9E9D324D5BA708171226122:sub" = "system:serviceaccount:apps:sample-service"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Federated = "arn:aws:iam::<ACCOUNT_ID>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/84A6CF1FB9E9D324D5BA708171226122"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-08T06:24:40Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "gpr-sample-service-irsa" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "gpr-sample-service-irsa" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+      - unique_id             = "AROAUMWDPIHWO62V2E6XC" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "read-demo-secret" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "secretsmanager:GetSecretValue",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:secretsmanager:ap-southeast-2:<ACCOUNT_ID>:secret:gpr/demo-api-key-8uzr7J"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.cluster will be destroyed
+  - resource "aws_iam_role" "cluster" {
+      - arn                   = "arn:aws:iam::<ACCOUNT_ID>:role/gpr-eks-cluster" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "eks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-08T06:16:54Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "gpr-eks-cluster" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "gpr-eks-cluster" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+      - unique_id             = "AROAUMWDPIHWEZDOACMDF" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.node will be destroyed
+  - resource "aws_iam_role" "node" {
+      - arn                   = "arn:aws:iam::<ACCOUNT_ID>:role/gpr-eks-node" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-08T06:16:54Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "gpr-eks-node" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly",
+          - "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy",
+          - "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "gpr-eks-node" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+      - unique_id             = "AROAUMWDPIHWKOMDAH5WW" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.vm will be destroyed
+  - resource "aws_iam_role" "vm" {
+      - arn                   = "arn:aws:iam::<ACCOUNT_ID>:role/gpr-vm" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-08T06:16:54Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "gpr-vm" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "gpr-vm" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+      - unique_id             = "AROAUMWDPIHWA34KSGRRK" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role_policy.app_secret will be destroyed
+  - resource "aws_iam_role_policy" "app_secret" {
+      - id          = "gpr-sample-service-irsa:read-demo-secret" -> null
+      - name        = "read-demo-secret" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "secretsmanager:GetSecretValue",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:secretsmanager:ap-southeast-2:<ACCOUNT_ID>:secret:gpr/demo-api-key-8uzr7J"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "gpr-sample-service-irsa" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy_attachment.cluster will be destroyed
+  - resource "aws_iam_role_policy_attachment" "cluster" {
+      - id         = "gpr-eks-cluster-20261208061654516600000004" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy" -> null
+      - role       = "gpr-eks-cluster" -> null
+    }
+
+  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "gpr-eks-node-20261208061654906800000006" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly" -> null
+      - role       = "gpr-eks-node" -> null
+    }
+
+  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "gpr-eks-node-20261208061654516600000003" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy" -> null
+      - role       = "gpr-eks-node" -> null
+    }
+
+  # aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"] will be destroyed
+  - resource "aws_iam_role_policy_attachment" "node" {
+      - id         = "gpr-eks-node-20261208061655478100000007" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy" -> null
+      - role       = "gpr-eks-node" -> null
+    }
+
+  # aws_iam_role_policy_attachment.vm_ssm will be destroyed
+  - resource "aws_iam_role_policy_attachment" "vm_ssm" {
+      - id         = "gpr-vm-20261208061654811300000005" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - role       = "gpr-vm" -> null
+    }
+
+  # aws_instance.vm will be destroyed
+  - resource "aws_instance" "vm" {
+      - ami                                  = (sensitive value) -> null
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:instance/i-009278f46ca3d6ec7" -> null
+      - associate_public_ip_address          = true -> null
+      - availability_zone                    = "ap-southeast-2a" -> null
+      - cpu_core_count                       = 1 -> null
+      - cpu_threads_per_core                 = 2 -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "gpr-vm" -> null
+      - id                                   = "i-009278f46ca3d6ec7" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0e279357265c4a938" -> null
+      - private_dns                          = "ip-10-30-0-65.ap-southeast-2.compute.internal" -> null
+      - private_ip                           = "10.30.0.65" -> null
+      - public_dns                           = "ec2-3-27-190-102.ap-southeast-2.compute.amazonaws.com" -> null
+      - public_ip                            = "3.27.190.102" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-03add798ab693c3f4" -> null
+      - tags                                 = {
+          - "Name" = "gpr-vm"
+        } -> null
+      - tags_all                             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "gpr-vm"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-09d18803e7fc9d78a",
+        ] -> null
+        # (7 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count       = 1 -> null
+          - threads_per_core = 2 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:ap-southeast-2:<ACCOUNT_ID>:key/51d135cb-6dab-4889-9978-e7b75004ff58" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "Ephemeral" = "true"
+              - "ManagedBy" = "terraform"
+              - "Owner"     = "alvieirvansyah"
+              - "Project"   = "gitops-paved-road"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-07facdfd0f347f244" -> null
+          - volume_size           = 8 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # aws_internet_gateway.this will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:internet-gateway/igw-08cf93a5fbdd41da9" -> null
+      - id       = "igw-08cf93a5fbdd41da9" -> null
+      - owner_id = "<ACCOUNT_ID>" -> null
+      - tags     = {
+          - "Name" = "gpr-igw"
+        } -> null
+      - tags_all = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "gpr-igw"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+      - vpc_id   = "vpc-0ee143be314519f6f" -> null
+    }
+
+  # aws_route_table.public will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:route-table/rtb-08fafad992504205d" -> null
+      - id               = "rtb-08fafad992504205d" -> null
+      - owner_id         = "<ACCOUNT_ID>" -> null
+      - propagating_vgws = [] -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-08cf93a5fbdd41da9"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "gpr-public"
+        } -> null
+      - tags_all         = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "gpr-public"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+      - vpc_id           = "vpc-0ee143be314519f6f" -> null
+    }
+
+  # aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-05e7b6492419c7091" -> null
+      - route_table_id = "rtb-08fafad992504205d" -> null
+      - subnet_id      = "subnet-03add798ab693c3f4" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-0737360bcf806d92d" -> null
+      - route_table_id = "rtb-08fafad992504205d" -> null
+      - subnet_id      = "subnet-08a82eb8323e740a2" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.artifacts will be destroyed
+  - resource "aws_s3_bucket" "artifacts" {
+      - arn                         = "arn:aws:s3:::gpr-artifacts-<ACCOUNT_ID>" -> null
+      - bucket                      = "gpr-artifacts-<ACCOUNT_ID>" -> null
+      - bucket_domain_name          = "gpr-artifacts-<ACCOUNT_ID>.s3.amazonaws.com" -> null
+      - bucket_regional_domain_name = "gpr-artifacts-<ACCOUNT_ID>.s3.ap-southeast-2.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z1WCIGYICN2BYD" -> null
+      - id                          = "gpr-artifacts-<ACCOUNT_ID>" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "ap-southeast-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "7b8b813ad99170212cc295f2da233758dd2060a44f0742a4bdc86457313b4e0d" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3_bucket_public_access_block.artifacts will be destroyed
+  - resource "aws_s3_bucket_public_access_block" "artifacts" {
+      - block_public_acls       = true -> null
+      - block_public_policy     = true -> null
+      - bucket                  = "gpr-artifacts-<ACCOUNT_ID>" -> null
+      - id                      = "gpr-artifacts-<ACCOUNT_ID>" -> null
+      - ignore_public_acls      = true -> null
+      - restrict_public_buckets = true -> null
+    }
+
+  # aws_secretsmanager_secret.demo will be destroyed
+  - resource "aws_secretsmanager_secret" "demo" {
+      - arn                            = "arn:aws:secretsmanager:ap-southeast-2:<ACCOUNT_ID>:secret:gpr/demo-api-key-8uzr7J" -> null
+      - force_overwrite_replica_secret = false -> null
+      - id                             = "arn:aws:secretsmanager:ap-southeast-2:<ACCOUNT_ID>:secret:gpr/demo-api-key-8uzr7J" -> null
+      - name                           = "gpr/demo-api-key" -> null
+      - recovery_window_in_days        = 0 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_secretsmanager_secret_version.demo will be destroyed
+  - resource "aws_secretsmanager_secret_version" "demo" {
+      - arn              = "arn:aws:secretsmanager:ap-southeast-2:<ACCOUNT_ID>:secret:gpr/demo-api-key-8uzr7J" -> null
+      - id               = "arn:aws:secretsmanager:ap-southeast-2:<ACCOUNT_ID>:secret:gpr/demo-api-key-8uzr7J|terraform-20261208061653829000000002" -> null
+      - secret_id        = "arn:aws:secretsmanager:ap-southeast-2:<ACCOUNT_ID>:secret:gpr/demo-api-key-8uzr7J" -> null
+      - secret_string    = (sensitive value) -> null
+      - secret_string_wo = (write-only attribute) -> null
+      - version_id       = "terraform-20261208061653829000000002" -> null
+      - version_stages   = [
+          - "AWSCURRENT",
+        ] -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.vm will be destroyed
+  - resource "aws_security_group" "vm" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:security-group/sg-09d18803e7fc9d78a" -> null
+      - description            = "Managed by Terraform" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-09d18803e7fc9d78a" -> null
+      - ingress                = [] -> null
+      - name                   = "gpr-vm" -> null
+      - owner_id               = "<ACCOUNT_ID>" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+      - vpc_id                 = "vpc-0ee143be314519f6f" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:subnet/subnet-03add798ab693c3f4" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.30.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-03add798ab693c3f4" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name"                          = "gpr-public-0"
+          - "kubernetes.io/cluster/gpr-eks" = "shared"
+          - "kubernetes.io/role/elb"        = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral"                     = "true"
+          - "ManagedBy"                     = "terraform"
+          - "Name"                          = "gpr-public-0"
+          - "Owner"                         = "alvieirvansyah"
+          - "Project"                       = "gitops-paved-road"
+          - "kubernetes.io/cluster/gpr-eks" = "shared"
+          - "kubernetes.io/role/elb"        = "1"
+        } -> null
+      - vpc_id                                         = "vpc-0ee143be314519f6f" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:subnet/subnet-08a82eb8323e740a2" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.30.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-08a82eb8323e740a2" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = true -> null
+      - owner_id                                       = "<ACCOUNT_ID>" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - tags                                           = {
+          - "Name"                          = "gpr-public-1"
+          - "kubernetes.io/cluster/gpr-eks" = "shared"
+          - "kubernetes.io/role/elb"        = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Ephemeral"                     = "true"
+          - "ManagedBy"                     = "terraform"
+          - "Name"                          = "gpr-public-1"
+          - "Owner"                         = "alvieirvansyah"
+          - "Project"                       = "gitops-paved-road"
+          - "kubernetes.io/cluster/gpr-eks" = "shared"
+          - "kubernetes.io/role/elb"        = "1"
+        } -> null
+      - vpc_id                                         = "vpc-0ee143be314519f6f" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc.this will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:vpc/vpc-0ee143be314519f6f" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.30.0.0/16" -> null
+      - default_network_acl_id               = "acl-06520250babd5e5b2" -> null
+      - default_route_table_id               = "rtb-01651803720cc0d5a" -> null
+      - default_security_group_id            = "sg-0b879abb6a1de557e" -> null
+      - dhcp_options_id                      = "dopt-09c7664774a59c586" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0ee143be314519f6f" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-01651803720cc0d5a" -> null
+      - owner_id                             = "<ACCOUNT_ID>" -> null
+      - tags                                 = {
+          - "Name" = "gpr-vpc"
+        } -> null
+      - tags_all                             = {
+          - "Ephemeral" = "true"
+          - "ManagedBy" = "terraform"
+          - "Name"      = "gpr-vpc"
+          - "Owner"     = "alvieirvansyah"
+          - "Project"   = "gitops-paved-road"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # random_password.demo will be destroyed
+  - resource "random_password" "demo" {
+      - bcrypt_hash = (sensitive value) -> null
+      - id          = "none" -> null
+      - length      = 24 -> null
+      - lower       = true -> null
+      - min_lower   = 0 -> null
+      - min_numeric = 0 -> null
+      - min_special = 0 -> null
+      - min_upper   = 0 -> null
+      - number      = true -> null
+      - numeric     = true -> null
+      - result      = (sensitive value) -> null
+      - special     = false -> null
+      - upper       = true -> null
+    }
+
+Plan: 0 to add, 0 to change, 31 to destroy.
+
+Changes to Outputs:
+  - artifacts_bucket = "gpr-artifacts-<ACCOUNT_ID>" -> null
+  - cluster_name     = "gpr-eks" -> null
+  - ecr_repository   = "<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/gpr/sample-service" -> null
+  - irsa_role_arn    = "arn:aws:iam::<ACCOUNT_ID>:role/gpr-sample-service-irsa" -> null
+  - secret_name      = "gpr/demo-api-key" -> null
+  - vm_instance_id   = "i-009278f46ca3d6ec7" -> null
+  - vpc_id           = "vpc-0ee143be314519f6f" -> null
+aws_s3_bucket_public_access_block.artifacts: Destroying... [id=gpr-artifacts-<ACCOUNT_ID>]
+aws_route_table_association.public[0]: Destroying... [id=rtbassoc-05e7b6492419c7091]
+aws_ecr_repository.app: Destroying... [id=gpr/sample-service]
+aws_iam_role_policy_attachment.vm_ssm: Destroying... [id=gpr-vm-20261208061654811300000005]
+aws_eks_addon.vpc_cni: Destroying... [id=gpr-eks:vpc-cni]
+aws_secretsmanager_secret_version.demo: Destroying... [id=arn:aws:secretsmanager:ap-southeast-2:<ACCOUNT_ID>:secret:gpr/demo-api-key-8uzr7J|terraform-20261208061653829000000002]
+aws_iam_role_policy.app_secret: Destroying... [id=gpr-sample-service-irsa:read-demo-secret]
+aws_route_table_association.public[1]: Destroying... [id=rtbassoc-0737360bcf806d92d]
+aws_instance.vm: Destroying... [id=i-009278f46ca3d6ec7]
+aws_secretsmanager_secret_version.demo: Destruction complete after 1s
+random_password.demo: Destroying... [id=none]
+random_password.demo: Destruction complete after 0s
+aws_iam_role_policy.app_secret: Destruction complete after 1s
+aws_iam_role_policy_attachment.vm_ssm: Destruction complete after 1s
+aws_secretsmanager_secret.demo: Destroying... [id=arn:aws:secretsmanager:ap-southeast-2:<ACCOUNT_ID>:secret:gpr/demo-api-key-8uzr7J]
+aws_iam_role.app: Destroying... [id=gpr-sample-service-irsa]
+aws_ecr_repository.app: Destruction complete after 1s
+aws_s3_bucket_public_access_block.artifacts: Destruction complete after 1s
+aws_s3_bucket.artifacts: Destroying... [id=gpr-artifacts-<ACCOUNT_ID>]
+aws_route_table_association.public[1]: Destruction complete after 1s
+aws_route_table_association.public[0]: Destruction complete after 1s
+aws_route_table.public: Destroying... [id=rtb-08fafad992504205d]
+aws_secretsmanager_secret.demo: Destruction complete after 0s
+aws_eks_addon.vpc_cni: Destruction complete after 2s
+aws_iam_role.app: Destruction complete after 1s
+aws_eks_node_group.this: Destroying... [id=gpr-eks:gpr-nodes]
+aws_iam_openid_connect_provider.eks: Destroying... [id=arn:aws:iam::<ACCOUNT_ID>:oidc-provider/oidc.eks.ap-southeast-2.amazonaws.com/id/84A6CF1FB9E9D324D5BA708171226122]
+aws_iam_openid_connect_provider.eks: Destruction complete after 0s
+aws_s3_bucket.artifacts: Destruction complete after 1s
+aws_route_table.public: Destruction complete after 2s
+aws_internet_gateway.this: Destroying... [id=igw-08cf93a5fbdd41da9]
+aws_instance.vm: Still destroying... [id=i-009278f46ca3d6ec7, 00m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 00m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 00m10s elapsed]
+aws_instance.vm: Still destroying... [id=i-009278f46ca3d6ec7, 00m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 00m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 00m20s elapsed]
+aws_instance.vm: Destruction complete after 25s
+aws_iam_instance_profile.vm: Destroying... [id=gpr-vm]
+aws_security_group.vm: Destroying... [id=sg-09d18803e7fc9d78a]
+aws_iam_instance_profile.vm: Destruction complete after 0s
+aws_iam_role.vm: Destroying... [id=gpr-vm]
+aws_iam_role.vm: Destruction complete after 1s
+aws_security_group.vm: Destruction complete after 2s
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 00m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 00m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 00m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 00m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 00m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 00m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 01m00s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 01m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 01m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 01m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 01m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 01m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 01m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 01m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 01m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 01m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 01m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 01m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 02m00s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 02m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 02m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 02m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 02m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 02m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 02m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 02m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 02m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 02m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 02m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 02m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 03m00s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 03m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 03m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 03m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 03m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 03m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 03m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 03m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 03m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 03m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 03m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 03m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 04m00s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 04m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 04m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 04m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 04m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 04m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 04m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 04m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 04m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 04m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 04m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 04m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 05m00s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 05m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 05m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 05m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 05m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 05m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 05m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 05m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 05m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 05m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 05m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 05m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 06m00s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 06m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 06m10s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 06m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 06m20s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 06m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 06m30s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 06m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 06m40s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 06m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 06m50s elapsed]
+aws_internet_gateway.this: Still destroying... [id=igw-08cf93a5fbdd41da9, 06m50s elapsed]
+aws_internet_gateway.this: Destruction complete after 6m52s
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 07m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 07m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 07m20s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 07m30s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 07m40s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 07m50s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 08m00s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 08m10s elapsed]
+aws_eks_node_group.this: Still destroying... [id=gpr-eks:gpr-nodes, 08m20s elapsed]
+aws_eks_node_group.this: Destruction complete after 8m24s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Destroying... [id=gpr-eks-node-20261208061655478100000007]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Destroying... [id=gpr-eks-node-20261208061654516600000003]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Destroying... [id=gpr-eks-node-20261208061654906800000006]
+aws_eks_cluster.this: Destroying... [id=gpr-eks]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]: Destruction complete after 2s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]: Destruction complete after 2s
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]: Destruction complete after 2s
+aws_iam_role.node: Destroying... [id=gpr-eks-node]
+aws_iam_role.node: Destruction complete after 1s
+aws_eks_cluster.this: Still destroying... [id=gpr-eks, 00m10s elapsed]
+aws_eks_cluster.this: Still destroying... [id=gpr-eks, 00m20s elapsed]
+aws_eks_cluster.this: Still destroying... [id=gpr-eks, 00m30s elapsed]
+aws_eks_cluster.this: Still destroying... [id=gpr-eks, 00m40s elapsed]
+aws_eks_cluster.this: Still destroying... [id=gpr-eks, 00m50s elapsed]
+aws_eks_cluster.this: Still destroying... [id=gpr-eks, 01m00s elapsed]
+aws_eks_cluster.this: Still destroying... [id=gpr-eks, 01m10s elapsed]
+aws_eks_cluster.this: Still destroying... [id=gpr-eks, 01m20s elapsed]
+aws_eks_cluster.this: Still destroying... [id=gpr-eks, 01m30s elapsed]
+aws_eks_cluster.this: Still destroying... [id=gpr-eks, 01m40s elapsed]
+aws_eks_cluster.this: Still destroying... [id=gpr-eks, 01m50s elapsed]
+aws_eks_cluster.this: Destruction complete after 1m57s
+aws_iam_role_policy_attachment.cluster: Destroying... [id=gpr-eks-cluster-20261208061654516600000004]
+aws_subnet.public[1]: Destroying... [id=subnet-08a82eb8323e740a2]
+aws_cloudwatch_log_group.eks: Destroying... [id=/aws/eks/gpr-eks/cluster]
+aws_subnet.public[0]: Destroying... [id=subnet-03add798ab693c3f4]
+aws_iam_role_policy_attachment.cluster: Destruction complete after 1s
+aws_iam_role.cluster: Destroying... [id=gpr-eks-cluster]
+aws_cloudwatch_log_group.eks: Destruction complete after 1s
+aws_subnet.public[0]: Destruction complete after 2s
+aws_subnet.public[1]: Destruction complete after 2s
+aws_vpc.this: Destroying... [id=vpc-0ee143be314519f6f]
+aws_iam_role.cluster: Destruction complete after 1s
+aws_vpc.this: Destruction complete after 1s
+
+Destroy complete! Resources: 31 destroyed.
+exit 0

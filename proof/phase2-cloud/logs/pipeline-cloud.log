@@ -1,0 +1,41 @@
+
+== [06:34:45] 1/7 unit test
+ok  	github.com/mini4141/gitops-paved-road/apps/sample-service	0.018s
+
+== [06:35:12] 2/7 gitleaks (secrets in git history)
+[90m6:35AM[0m [32mINF[0m [1m24 commits scanned.[0m
+[90m6:35AM[0m [32mINF[0m [1mscanned ~708715 bytes (708.72 KB) in 7.34s[0m
+[90m6:35AM[0m [32mINF[0m [1mno leaks found[0m
+
+== [06:35:21] 3/7 build <ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/gpr/sample-service:v20261208063440
+sha256:e5c260d4cba3504017bbcfaec063b2a341c6eac6a464d41aeccc7ffa700df36d
+
+== [06:35:46] 4/7 Trivy image gate (HIGH,CRITICAL, fixable)
+
+Report Summary
+
+┌────────────────┬──────────┬─────────────────┬─────────┐
+│     Target     │   Type   │ Vulnerabilities │ Secrets │
+├────────────────┼──────────┼─────────────────┼─────────┤
+│ sample-service │ gobinary │        0        │    -    │
+└────────────────┴──────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+trivy gate passed
+
+== [06:35:47] 5/7 SBOM with Syft
+sbom components: 12
+
+== [06:35:52] 6/7 push
+<ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/gpr/sample-service:v20261208063440
+
+== [06:36:00] 7/7 bump the image tag in gitops/envs/cloud
+image:
+  repository: <ACCOUNT_ID>.dkr.ecr.ap-southeast-2.amazonaws.com/gpr/sample-service
+  tag: v20261208063440
+service:
+  type: LoadBalancer
+serviceAccount:
+  roleArn: "arn:aws:iam::<ACCOUNT_ID>:role/gpr-sample-service-irsa"

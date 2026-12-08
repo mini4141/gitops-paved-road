@@ -1,0 +1,108 @@
+# Deployed AWS resources (account id redacted)
+
+## Terraform state
+data.aws_availability_zones.available
+data.aws_caller_identity.current
+data.aws_iam_policy_document.ec2_assume
+data.aws_iam_policy_document.eks_assume
+data.aws_iam_policy_document.irsa_assume
+data.aws_ssm_parameter.ubuntu
+aws_cloudwatch_log_group.eks
+aws_ecr_repository.app
+aws_eks_addon.vpc_cni
+aws_eks_cluster.this
+aws_eks_node_group.this
+aws_iam_instance_profile.vm
+aws_iam_openid_connect_provider.eks
+aws_iam_role.app
+aws_iam_role.cluster
+aws_iam_role.node
+aws_iam_role.vm
+aws_iam_role_policy.app_secret
+aws_iam_role_policy_attachment.cluster
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"]
+aws_iam_role_policy_attachment.node["arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"]
+aws_iam_role_policy_attachment.vm_ssm
+aws_instance.vm
+aws_internet_gateway.this
+aws_route_table.public
+aws_route_table_association.public[0]
+aws_route_table_association.public[1]
+aws_s3_bucket.artifacts
+aws_s3_bucket_public_access_block.artifacts
+aws_secretsmanager_secret.demo
+aws_secretsmanager_secret_version.demo
+aws_security_group.vm
+aws_subnet.public[0]
+aws_subnet.public[1]
+aws_vpc.this
+random_password.demo
+
+## EKS
+----------------------------------
+|         DescribeCluster        |
++---------+----------+-----------+
+|  name   | status   |  version  |
++---------+----------+-----------+
+|  gpr-eks|  ACTIVE  |  1.35     |
++---------+----------+-----------+
+
+## Nodes
+NAME                                             STATUS   ROLES    AGE   VERSION               INTERNAL-IP   EXTERNAL-IP     OS-IMAGE                        KERNEL-VERSION                     CONTAINER-RUNTIME
+ip-10-30-0-228.ap-southeast-2.compute.internal   Ready    <none>   14m   v1.35.9-eks-9adbfea   10.30.0.228   13.211.228.19   Amazon Linux 2023.12.20261118   6.12.115-140.210.amzn2023.x86_64   containerd://2.3.7+unknown
+
+## EC2
+------------------------------------------------
+|               DescribeInstances              |
++----------------------+----------+------------+
+|          id          |  state   |   type     |
++----------------------+----------+------------+
+|  i-009278f46ca3d6ec7 |  running |  t3.micro  |
++----------------------+----------+------------+
+
+## ECR images
+-------------------------------------------------------------
+|                      DescribeImages                       |
++------------------------------------------------+----------+
+|                     pushed                     |  tags    |
++------------------------------------------------+----------+
+|  2026-12-08T13:36:00.847000+07:00              |  None    |
++------------------------------------------------+----------+
+|                      DescribeImages                       |
++------------------------------------------------+----------+
+|                     pushed                     |  tags    |
++------------------------------------------------+----------+
+|  2026-12-08T13:29:06.052000+07:00              |  None    |
++------------------------------------------------+----------+
+|                      DescribeImages                       |
++------------------------------------------------+----------+
+|                     pushed                     |  tags    |
++------------------------------------------------+----------+
+|  2026-12-08T13:29:06.043000+07:00              |  None    |
++------------------------------------------------+----------+
+|                      DescribeImages                       |
++-----------------------------------+-----------------------+
+|              pushed               |         tags          |
++-----------------------------------+-----------------------+
+|  2026-12-08T13:29:06.825000+07:00 |  ['v20261208062702']  |
++-----------------------------------+-----------------------+
+||                          tags                           ||
+|+---------------------------------------------------------+|
+||  v20261208062702                                        ||
+|+---------------------------------------------------------+|
+|                      DescribeImages                       |
++-----------------------------------+-----------------------+
+|              pushed               |         tags          |
++-----------------------------------+-----------------------+
+|  2026-12-08T13:36:01.562000+07:00 |  ['v20261208063440']  |
++-----------------------------------+-----------------------+
+||                          tags                           ||
+|+---------------------------------------------------------+|
+||  v20261208063440                                        ||
+|+---------------------------------------------------------+|
+
+## S3
+gpr-artifacts-<ACCOUNT_ID>
+## Secrets Manager
+gpr/demo-api-key

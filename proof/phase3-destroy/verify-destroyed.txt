@@ -1,0 +1,20 @@
+verify-destroyed 2026-12-08T07:07:05Z region ap-southeast-2
+OK    EKS clusters
+OK    classic load balancers
+OK    ALB/NLB load balancers
+OK    EBS volumes (tagged)
+OK    EC2 instances (tagged, not terminated)
+OK    NAT gateways
+OK    VPCs (tagged)
+OK    ECR repositories
+OK    S3 buckets
+OK    CloudWatch log groups
+OK    IAM roles
+OK    Secrets Manager secrets
+OK    EKS OIDC providers
+OK    Instance profiles
+OK    Security groups (tagged)
+-- tagging API (index can lag a few minutes; the direct checks above decide):
+   tagged: arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:volume/vol-07facdfd0f347f244
+   tagged: arn:aws:ec2:ap-southeast-2:<ACCOUNT_ID>:instance/i-009278f46ca3d6ec7
+RESULT: nothing billable remains

@@ -1,0 +1,93 @@
+# ansible-check on the EC2 VM through SSM (status: Success)
+
+PLAY [Harden a Linux VM] *******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [hardening : Install security packages] ***********************************
+The following additional packages will be installed:
+  libauparse0t64
+Suggested packages:
+  audispd-plugins
+The following NEW packages will be installed:
+  auditd libauparse0t64
+0 upgraded, 2 newly installed, 0 to remove and 8 not upgraded.
+changed: [localhost]
+
+TASK [hardening : Create the admin group] **************************************
+changed: [localhost]
+
+TASK [hardening : Create a locked admin user (no password, key login only)] ****
+changed: [localhost]
+
+TASK [hardening : Allow the admin user passwordless sudo through a validated drop-in] ***
+--- before
++++ after: /etc/sudoers.d/90-platform
+@@ -0,0 +1 @@
++platform ALL=(ALL) NOPASSWD:ALL
+
+changed: [localhost]
+
+TASK [hardening : Harden sshd with a drop-in] **********************************
+--- before
++++ after: /root/.ansible/tmp/ansible-local-1747ci3l9jev/tmpcart36z0/sshd-hardening.conf.j2
+@@ -0,0 +1,9 @@
++# Managed by Ansible
++PermitRootLogin no
++PasswordAuthentication no
++KbdInteractiveAuthentication no
++X11Forwarding no
++AllowAgentForwarding no
++MaxAuthTries 3
++ClientAliveInterval 300
++ClientAliveCountMax 2
+
+changed: [localhost]
+
+TASK [hardening : Make sure the sshd privilege separation directory exists] ****
+--- before
++++ after
+@@ -1,4 +1,4 @@
+ {
+     "path": "/run/sshd",
+-    "state": "absent"
++    "state": "directory"
+ }
+
+changed: [localhost]
+
+TASK [hardening : Check the full sshd configuration] ***************************
+fatal: [localhost]: FAILED! => {"changed": false, "cmd": ["sshd", "-t"], "delta": "0:00:00.028595", "end": "2026-12-08 06:38:37.390862", "msg": "non-zero return code", "rc": 255, "start": "2026-12-08 06:38:37.362267", "stderr": "Missing privilege separation directory: /run/sshd", "stderr_lines": ["Missing privilege separation directory: /run/sshd"], "stdout": "", "stdout_lines": []}
+...ignoring
+
+TASK [hardening : Audit rules for identity and ssh files] **********************
+--- before
++++ after: /root/.ansible/tmp/ansible-local-1747ci3l9jev/tmp0jo7t5vo/audit-hardening.rules.j2
+@@ -0,0 +1,5 @@
++# Managed by Ansible
++-w /etc/passwd -p wa -k identity
++-w /etc/shadow -p wa -k identity
++-w /etc/sudoers -p wa -k identity
++-w /etc/ssh/sshd_config -p wa -k identity
+
+changed: [localhost]
+
+TASK [hardening : Enable automatic security updates] ***************************
+ok: [localhost]
+
+RUNNING HANDLER [hardening : Reload sshd] **************************************
+changed: [localhost]
+
+RUNNING HANDLER [hardening : Reload audit rules] *******************************
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=11   changed=8    unreachable=0    failed=0    skipped=1    rescued=0    ignored=1   
+
+
+[WARNING]:  * Failed to parse /opt/ansible/site.yml with ini plugin: Invalid
+host pattern '---' supplied, '---' is normally a sign this is a YAML file.
+[WARNING]: Unable to parse /opt/ansible/site.yml as an inventory source
+[WARNING]: provided hosts list is empty, only localhost is available. Note that
+the implicit localhost does not match 'all'
