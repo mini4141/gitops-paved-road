@@ -1,0 +1,13 @@
+node_modules/
+dist/
+bin/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.local/
+.env
+*.pem
+*.key
+kubeconfig*
+.venv/
