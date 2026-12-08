@@ -9,5 +9,6 @@ docker images --format '{{.Repository}}:{{.Tag}}' | grep -E '^(localhost:5001/sa
 for img in zricethezav/gitleaks anchore/syft helmunittest/helm-unittest registry mcr.microsoft.com/playwright; do
   docker images --format '{{.Repository}}:{{.Tag}}' | grep -E "^$img" | xargs -r docker rmi -f >/dev/null 2>&1 || true
 done
+docker volume rm gpr-gocache >/dev/null 2>&1 || true
 docker builder prune -f >/dev/null 2>&1 || true
 echo "dev-down done"

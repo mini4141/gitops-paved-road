@@ -17,9 +17,9 @@ IMG="$REPO:$TAG"
 step() { echo; echo "== [$(date -u +%H:%M:%S)] $*"; }
 {
   step "1/7 unit test"
-  docker run --rm -v "$(winpath "$ROOT")/$APP:/src" -w /src golang:1.27-alpine3.23 go test ./...
+  docker run --rm -v "$(winpath "$ROOT")/$APP:/src" -v gpr-gocache:/go/pkg/mod -w /src golang:1.27-alpine3.23 go test ./...
   step "2/7 gitleaks (secrets in git history)"
-  docker run --rm -v "$(winpath "$ROOT"):/repo" zricethezav/gitleaks:latest git /repo --no-banner --redact
+  docker run --rm -v "$(winpath "$ROOT"):/repo" zricethezav/gitleaks:v8.30.1 git /repo --no-banner --redact
   step "3/7 build $IMG"
   docker build -q -t "$IMG" "$APP"
   step "4/7 Trivy image gate (HIGH,CRITICAL, fixable)"
@@ -27,7 +27,7 @@ step() { echo; echo "== [$(date -u +%H:%M:%S)] $*"; }
   echo "trivy gate passed"
   step "5/7 SBOM with Syft"
   docker save "$IMG" -o "$ROOT/.local/image.tar"
-  docker run --rm -v "$(winpath "$ROOT")/.local:/work" anchore/syft:latest "docker-archive:/work/image.tar" -o "cyclonedx-json=/work/sbom.json" -q
+  docker run --rm -v "$(winpath "$ROOT")/.local:/work" anchore/syft:v1.57.2 "docker-archive:/work/image.tar" -o "cyclonedx-json=/work/sbom.json" -q
   python_count="$(grep -o '"purl"' .local/sbom.json | wc -l)"; echo "sbom components: $python_count"
   cp .local/sbom.json "$OUT/sbom.cdx.json"; rm -f .local/image.tar
   step "6/7 push"

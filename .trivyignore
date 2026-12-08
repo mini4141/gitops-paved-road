@@ -1,0 +1,28 @@
+# Accepted for a short-lived demo, each with the reason. Reviewed 2026-12-08.
+# Public EKS API endpoint and nodes in public subnets (no NAT gateway on purpose, to keep cost down).
+AWS-0040
+AWS-0041
+AWS-0104
+# Cluster secrets encryption with a customer KMS key and control plane logging types beyond api: not needed for a demo.
+AWS-0038
+AWS-0039
+# ECR repository encryption with KMS, mutable tags: demo registry, destroyed after the run.
+AWS-0033
+AWS-0031
+# Secrets Manager default AWS-managed key is used on purpose.
+AWS-0098
+# VPC without flow logs, VM without encrypted root volume: short-lived demo.
+AWS-0178
+AWS-0131
+# S3 buckets: no versioning, logging or KMS for an ephemeral artifacts bucket.
+AWS-0089
+AWS-0090
+AWS-0132
+AWS-0088
+AWS-0086
+AWS-0087
+AWS-0091
+AWS-0093
+AWS-0094
+# Egress to the internet on the VM security group is needed to reach the package mirrors.
+AWS-0104

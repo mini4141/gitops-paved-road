@@ -5,9 +5,9 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/sample-service .
 
-FROM alpine:3.23
-RUN adduser -D -u 10001 app
-COPY --from=build /out/sample-service /usr/local/bin/sample-service
-USER 10001
+# No OS packages in the runtime image: nothing for the scanner to find except our own binary.
+FROM scratch
+COPY --from=build /out/sample-service /sample-service
+USER 10001:10001
 EXPOSE 8080
-ENTRYPOINT ["/usr/local/bin/sample-service"]
+ENTRYPOINT ["/sample-service"]
