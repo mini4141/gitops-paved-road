@@ -1,0 +1,7 @@
+image:
+  repository: ECR_REPOSITORY_PLACEHOLDER
+  tag: bootstrap
+service:
+  type: LoadBalancer
+serviceAccount:
+  roleArn: ""

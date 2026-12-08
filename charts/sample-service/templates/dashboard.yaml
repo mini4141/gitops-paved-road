@@ -1,0 +1,25 @@
+{{- if .Values.dashboard.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Chart.Name }}-dashboard
+  labels:
+    grafana_dashboard: "1"
+data:
+  {{ .Chart.Name }}.json: |
+    {
+      "uid": "sample-service", "title": "Sample service", "schemaVersion": 39, "version": 1,
+      "time": {"from": "now-15m", "to": "now"}, "refresh": "10s",
+      "panels": [
+        {"id": 1, "type": "timeseries", "title": "Request rate (req/s)", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+         "datasource": {"type": "prometheus", "uid": "prometheus"},
+         "targets": [{"expr": "sum by (path) (rate(http_requests_total{namespace=\"{{ .Release.Namespace }}\"}[1m]))", "legendFormat": "{{ "{{path}}" }}"}]},
+        {"id": 2, "type": "timeseries", "title": "p95 latency (s)", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+         "datasource": {"type": "prometheus", "uid": "prometheus"},
+         "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{namespace=\"{{ .Release.Namespace }}\"}[1m])))", "legendFormat": "p95"}]},
+        {"id": 3, "type": "logs", "title": "Service logs (Loki)", "gridPos": {"h": 10, "w": 24, "x": 0, "y": 8},
+         "datasource": {"type": "loki", "uid": "loki"},
+         "targets": [{"expr": "{namespace=\"{{ .Release.Namespace }}\", app=\"{{ .Chart.Name }}\"}"}]}
+      ]
+    }
+{{- end }}

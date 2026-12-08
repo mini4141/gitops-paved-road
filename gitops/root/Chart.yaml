@@ -1,0 +1,4 @@
+apiVersion: v2
+name: root
+description: ArgoCD app-of-apps for the paved road
+version: 0.1.0

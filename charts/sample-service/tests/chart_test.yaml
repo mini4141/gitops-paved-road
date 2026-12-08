@@ -1,0 +1,32 @@
+suite: sample-service chart
+templates:
+  - templates/deployment.yaml
+  - templates/service.yaml
+  - templates/serviceaccount.yaml
+tests:
+  - it: renders the image from values
+    template: templates/deployment.yaml
+    set:
+      image.repository: reg.example/app
+      image.tag: "9.9.9"
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: "reg.example/app:9.9.9"
+      - equal:
+          path: spec.template.spec.securityContext.runAsNonRoot
+          value: true
+  - it: annotates the service account for IRSA when a role is set
+    template: templates/serviceaccount.yaml
+    set:
+      serviceAccount.roleArn: "arn:aws:iam::123456789012:role/x"
+    asserts:
+      - equal:
+          path: 'metadata.annotations["eks.amazonaws.com/role-arn"]'
+          value: "arn:aws:iam::123456789012:role/x"
+  - it: exposes the service port
+    template: templates/service.yaml
+    asserts:
+      - equal:
+          path: spec.ports[0].port
+          value: 80

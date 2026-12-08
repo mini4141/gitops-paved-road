@@ -1,0 +1,26 @@
+# Small footprint for a one-node cluster. No persistence: the demo is ephemeral.
+alertmanager: { enabled: false }
+nodeExporter: { enabled: false }
+kubeEtcd: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeControllerManager: { enabled: false }
+kubeProxy: { enabled: false }
+defaultRules: { create: false }
+prometheus:
+  prometheusSpec:
+    retention: 6h
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    resources: { requests: { cpu: 100m, memory: 400Mi }, limits: { memory: 800Mi } }
+grafana:
+  # Anonymous viewer access keeps credentials out of the repo; Grafana is only reachable by port-forward.
+  grafana.ini:
+    auth.anonymous: { enabled: true, org_role: Viewer }
+    users: { default_theme: light }
+  sidecar:
+    dashboards: { enabled: true, label: grafana_dashboard, labelValue: "1", searchNamespace: ALL }
+  additionalDataSources:
+    - { name: Loki, uid: loki, type: loki, url: "http://loki.monitoring.svc:3100", access: proxy }
+  resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { memory: 384Mi } }
+prometheus-node-exporter: { enabled: false }
+kube-state-metrics: { resources: { requests: { cpu: 10m, memory: 32Mi } } }

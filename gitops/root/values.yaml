@@ -1,0 +1,7 @@
+repoURL: https://github.com/mini4141/gitops-paved-road
+revision: main
+env: local
+charts:
+  kubePrometheusStack: { repo: https://prometheus-community.github.io/helm-charts, version: 94.5.0 }
+  loki: { repo: https://grafana.github.io/helm-charts, version: 7.7.0 }
+  alloy: { repo: https://grafana.github.io/helm-charts, version: 1.16.0 }

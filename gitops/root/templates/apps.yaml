@@ -1,0 +1,55 @@
+{{- /* One Application per platform component, ordered with sync waves. */ -}}
+{{- $syncOpts := list "CreateNamespace=true" "ServerSideApply=true" }}
+{{- $apps := list
+  (dict "name" "kube-prometheus-stack" "wave" "0" "chart" .Values.charts.kubePrometheusStack "values" "observability/kube-prometheus-stack.yaml")
+  (dict "name" "loki" "wave" "1" "chart" .Values.charts.loki "values" "observability/loki.yaml")
+  (dict "name" "alloy" "wave" "2" "chart" .Values.charts.alloy "values" "observability/alloy.yaml") }}
+{{- range $a := $apps }}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: {{ $a.name }}
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ $a.wave | quote }}
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+spec:
+  project: default
+  sources:
+    - repoURL: {{ $a.chart.repo }}
+      chart: {{ $a.name }}
+      targetRevision: {{ $a.chart.version | quote }}
+      helm:
+        valueFiles: ["$values/{{ $a.values }}"]
+    - repoURL: {{ $.Values.repoURL }}
+      targetRevision: {{ $.Values.revision }}
+      ref: values
+  destination: { server: https://kubernetes.default.svc, namespace: monitoring }
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: {{ toJson $syncOpts }}
+    retry: { limit: 5, backoff: { duration: 15s, factor: 2, maxDuration: 3m } }
+{{- end }}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sample-service
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+spec:
+  project: default
+  source:
+    repoURL: {{ .Values.repoURL }}
+    targetRevision: {{ .Values.revision }}
+    path: charts/sample-service
+    helm:
+      valueFiles: ["../../gitops/envs/{{ .Values.env }}/sample-service.yaml"]
+  destination: { server: https://kubernetes.default.svc, namespace: apps }
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: ["CreateNamespace=true"]
+    retry: { limit: 5, backoff: { duration: 15s, factor: 2, maxDuration: 3m } }
