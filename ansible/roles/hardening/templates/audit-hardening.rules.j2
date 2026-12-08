@@ -1,0 +1,4 @@
+# Managed by Ansible
+{% for p in hardening_audit_watch_paths %}
+-w {{ p }} -p wa -k identity
+{% endfor %}

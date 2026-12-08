@@ -1,0 +1,7 @@
+---
+- name: Harden a Linux VM
+  hosts: localhost
+  connection: local
+  become: true
+  roles:
+    - hardening

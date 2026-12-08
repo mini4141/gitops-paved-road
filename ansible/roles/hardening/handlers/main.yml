@@ -1,0 +1,11 @@
+---
+- name: Reload sshd
+  ansible.builtin.service:
+    name: ssh
+    state: reloaded
+  when: ansible_service_mgr == 'systemd'
+
+- name: Reload audit rules
+  ansible.builtin.command: augenrules --load
+  changed_when: true
+  when: ansible_service_mgr == 'systemd'

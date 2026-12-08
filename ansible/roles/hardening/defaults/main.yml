@@ -1,0 +1,8 @@
+---
+hardening_admin_user: platform
+hardening_ssh_max_auth_tries: 3
+hardening_audit_watch_paths:
+  - /etc/passwd
+  - /etc/shadow
+  - /etc/sudoers
+  - /etc/ssh/sshd_config

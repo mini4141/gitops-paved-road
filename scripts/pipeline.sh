@@ -17,7 +17,7 @@ IMG="$REPO:$TAG"
 step() { echo; echo "== [$(date -u +%H:%M:%S)] $*"; }
 {
   step "1/7 unit test"
-  docker run --rm -v "$(winpath "$ROOT")/$APP:/src" -w /src golang:1.23-alpine3.21 go test ./...
+  docker run --rm -v "$(winpath "$ROOT")/$APP:/src" -w /src golang:1.27-alpine3.23 go test ./...
   step "2/7 gitleaks (secrets in git history)"
   docker run --rm -v "$(winpath "$ROOT"):/repo" zricethezav/gitleaks:latest git /repo --no-banner --redact
   step "3/7 build $IMG"

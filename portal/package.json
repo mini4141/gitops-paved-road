@@ -1,0 +1,16 @@
+{
+  "name": "paved-road-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/server.js",
+    "test": "npm run build && node --test dist/apps.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "~5.6.3"
+  }
+}

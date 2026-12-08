@@ -1,0 +1,54 @@
+---
+- name: Install security packages
+  ansible.builtin.apt:
+    name: [openssh-server, auditd, unattended-upgrades]
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create the admin group
+  ansible.builtin.group:
+    name: "{{ hardening_admin_user }}"
+    state: present
+
+- name: Create a locked admin user (no password, key login only)
+  ansible.builtin.user:
+    name: "{{ hardening_admin_user }}"
+    group: "{{ hardening_admin_user }}"
+    shell: /bin/bash
+    password: "!"
+    create_home: true
+
+- name: Allow the admin user passwordless sudo through a validated drop-in
+  ansible.builtin.copy:
+    dest: "/etc/sudoers.d/90-{{ hardening_admin_user }}"
+    content: "{{ hardening_admin_user }} ALL=(ALL) NOPASSWD:ALL\n"
+    mode: "0440"
+    validate: "visudo -cf %s"
+
+- name: Harden sshd with a drop-in
+  ansible.builtin.template:
+    src: sshd-hardening.conf.j2
+    dest: /etc/ssh/sshd_config.d/10-hardening.conf
+    mode: "0644"
+  notify: Reload sshd
+
+- name: Check the full sshd configuration
+  ansible.builtin.command: sshd -t
+  changed_when: false
+  check_mode: false
+
+- name: Audit rules for identity and ssh files
+  ansible.builtin.template:
+    src: audit-hardening.rules.j2
+    dest: /etc/audit/rules.d/hardening.rules
+    mode: "0640"
+  notify: Reload audit rules
+
+- name: Enable automatic security updates
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    mode: "0644"
